@@ -1,0 +1,610 @@
+{
+  "_PROVENANCE": "SYNTHETIC_FIXTURE",
+  "_WARNING": "This file is a synthetic stand-in, NOT real data. The official source host was unreachable from the build environment. Do not use for clinical decisions.",
+  "_STANDS_IN_FOR": "OpenFDA drug labels + FAERS (api.fda.gov, open.fda.gov/data/downloads)",
+  "_NOTE": "set_id values carry a `synthetic:` prefix and are NOT real OpenFDA set IDs. Boxed-warning text is a synthetic one-line stand-in. CYP450 mechanism rows tagged `spec:` are stated in the build specification; rows tagged SYNTHETIC_FIXTURE are not sourced from a downloaded label. FAERS a/b/c/d counts are SYNTHETIC.",
+  "labels": [
+    {
+      "set_id": "synthetic:openfda:azacitidine_label_01",
+      "generic_name": "azacitidine",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:bevacizumab_label_01",
+      "generic_name": "bevacizumab",
+      "boxed_warning": "Gastrointestinal perforation, wound healing complications, hemorrhage.",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:bortezomib_label_01",
+      "generic_name": "bortezomib",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        },
+        {
+          "enzyme": "CYP2C19",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 0.6,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:cabazitaxel_label_01",
+      "generic_name": "cabazitaxel",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:capecitabine_label_01",
+      "generic_name": "capecitabine",
+      "boxed_warning": "Warfarin interaction - altered coagulation parameters and bleeding, including fatal events.",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP2C9",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 0.6,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:carboplatin_label_01",
+      "generic_name": "carboplatin",
+      "boxed_warning": "Bone marrow suppression, anaphylactic-like reactions, vomiting.",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:cisplatin_label_01",
+      "generic_name": "cisplatin",
+      "boxed_warning": "Nephrotoxicity, ototoxicity, myelosuppression; administer under supervision.",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:cyclophosphamide_label_01",
+      "generic_name": "cyclophosphamide",
+      "boxed_warning": "Myelosuppression, hemorrhagic cystitis, secondary malignancy.",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP2B6",
+          "mechanism": "prodrug_activation",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        },
+        {
+          "enzyme": "CYP2C19",
+          "mechanism": "prodrug_activation",
+          "pathway_weight": 0.6,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:cytarabine_label_01",
+      "generic_name": "cytarabine",
+      "boxed_warning": "Potent bone marrow suppressant; administer under supervision.",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:dasatinib_label_01",
+      "generic_name": "dasatinib",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:daunorubicin_label_01",
+      "generic_name": "daunorubicin",
+      "boxed_warning": "Cardiotoxicity, severe myelosuppression, extravasation necrosis.",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:dexamethasone_label_01",
+      "generic_name": "dexamethasone",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:docetaxel_label_01",
+      "generic_name": "docetaxel",
+      "boxed_warning": "Treatment-related mortality, hepatic impairment, neutropenia, hypersensitivity, fluid retention.",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "spec:3-vector-oncology-redteamer (stated in the build specification)"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:doxorubicin_label_01",
+      "generic_name": "doxorubicin",
+      "boxed_warning": "Cardiomyopathy, secondary malignancy, extravasation tissue necrosis.",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 0.6,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:epirubicin_label_01",
+      "generic_name": "epirubicin",
+      "boxed_warning": "Cardiotoxicity, secondary leukemia, extravasation necrosis, myelosuppression.",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 0.6,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:erlotinib_label_01",
+      "generic_name": "erlotinib",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        },
+        {
+          "enzyme": "CYP1A2",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 0.6,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:etoposide_label_01",
+      "generic_name": "etoposide",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:fluorouracil_label_01",
+      "generic_name": "fluorouracil",
+      "boxed_warning": "Administer under supervision of a qualified physician; severe toxicity in DPD deficiency.",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:gefitinib_label_01",
+      "generic_name": "gefitinib",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        },
+        {
+          "enzyme": "CYP2D6",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 0.6,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:gemcitabine_label_01",
+      "generic_name": "gemcitabine",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:ifosfamide_label_01",
+      "generic_name": "ifosfamide",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "prodrug_activation",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:imatinib_label_01",
+      "generic_name": "imatinib",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:irinotecan_label_01",
+      "generic_name": "irinotecan",
+      "boxed_warning": "Early and late diarrhea, severe myelosuppression.",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:letrozole_label_01",
+      "generic_name": "letrozole",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        },
+        {
+          "enzyme": "CYP2A6",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 0.6,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:mercaptopurine_label_01",
+      "generic_name": "mercaptopurine",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:methotrexate_label_01",
+      "generic_name": "methotrexate",
+      "boxed_warning": "Serious and fatal toxicity: myelosuppression, hepatotoxicity, nephrotoxicity, mucositis.",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:nilotinib_label_01",
+      "generic_name": "nilotinib",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:olaparib_label_01",
+      "generic_name": "olaparib",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:osimertinib_label_01",
+      "generic_name": "osimertinib",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:oxaliplatin_label_01",
+      "generic_name": "oxaliplatin",
+      "boxed_warning": "Anaphylactic-like reactions within minutes of administration.",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:paclitaxel_label_01",
+      "generic_name": "paclitaxel",
+      "boxed_warning": "Severe hypersensitivity; do not give at baseline neutrophil counts below the label's floor.",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP2C8",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        },
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 0.6,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:pemetrexed_label_01",
+      "generic_name": "pemetrexed",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:prednisone_label_01",
+      "generic_name": "prednisone",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:rituximab_label_01",
+      "generic_name": "rituximab",
+      "boxed_warning": "Fatal infusion reactions, severe mucocutaneous reactions, hepatitis B virus reactivation, PML.",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:sorafenib_label_01",
+      "generic_name": "sorafenib",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:sunitinib_label_01",
+      "generic_name": "sunitinib",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:tamoxifen_label_01",
+      "generic_name": "tamoxifen",
+      "boxed_warning": "Uterine malignancies, stroke and pulmonary embolism in risk-reduction settings.",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP2D6",
+          "mechanism": "prodrug_activation",
+          "pathway_weight": 1.0,
+          "assertion_source": "spec:3-vector-oncology-redteamer (stated in the build specification)"
+        },
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 0.6,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:trastuzumab_label_01",
+      "generic_name": "trastuzumab",
+      "boxed_warning": "Cardiomyopathy, infusion reactions, embryo-fetal toxicity, pulmonary toxicity.",
+      "clinical_pharmacology_cyp450": []
+    },
+    {
+      "set_id": "synthetic:openfda:vincristine_label_01",
+      "generic_name": "vincristine",
+      "boxed_warning": "Fatal if given intrathecally - for intravenous use only.",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    },
+    {
+      "set_id": "synthetic:openfda:vinorelbine_label_01",
+      "generic_name": "vinorelbine",
+      "boxed_warning": "",
+      "clinical_pharmacology_cyp450": [
+        {
+          "enzyme": "CYP3A4",
+          "mechanism": "clearance_substrate",
+          "pathway_weight": 1.0,
+          "assertion_source": "SYNTHETIC_FIXTURE"
+        }
+      ]
+    }
+  ],
+  "faers_pairs": [
+    {
+      "chemo_drug": "capecitabine",
+      "concurrent_med": "warfarin",
+      "reaction": "International normalised ratio increased",
+      "a": 142,
+      "b": 1180,
+      "c": 2650,
+      "d": 920000,
+      "report_id": "synthetic:faers:capecitabine_warfarin"
+    },
+    {
+      "chemo_drug": "fluorouracil",
+      "concurrent_med": "warfarin",
+      "reaction": "Haemorrhage",
+      "a": 61,
+      "b": 940,
+      "c": 4100,
+      "d": 915000,
+      "report_id": "synthetic:faers:fluorouracil_warfarin"
+    },
+    {
+      "chemo_drug": "cisplatin",
+      "concurrent_med": "furosemide",
+      "reaction": "Acute kidney injury",
+      "a": 88,
+      "b": 1340,
+      "c": 6200,
+      "d": 910000,
+      "report_id": "synthetic:faers:cisplatin_furosemide"
+    },
+    {
+      "chemo_drug": "cisplatin",
+      "concurrent_med": "gentamicin",
+      "reaction": "Deafness",
+      "a": 21,
+      "b": 310,
+      "c": 1450,
+      "d": 918000,
+      "report_id": "synthetic:faers:cisplatin_gentamicin"
+    },
+    {
+      "chemo_drug": "methotrexate",
+      "concurrent_med": "trimethoprim",
+      "reaction": "Pancytopenia",
+      "a": 47,
+      "b": 520,
+      "c": 2300,
+      "d": 917000,
+      "report_id": "synthetic:faers:methotrexate_trimethoprim"
+    },
+    {
+      "chemo_drug": "methotrexate",
+      "concurrent_med": "ibuprofen",
+      "reaction": "Renal impairment",
+      "a": 34,
+      "b": 760,
+      "c": 5100,
+      "d": 912000,
+      "report_id": "synthetic:faers:methotrexate_ibuprofen"
+    },
+    {
+      "chemo_drug": "irinotecan",
+      "concurrent_med": "ketoconazole",
+      "reaction": "Neutropenia",
+      "a": 12,
+      "b": 180,
+      "c": 8900,
+      "d": 905000,
+      "report_id": "synthetic:faers:irinotecan_ketoconazole"
+    },
+    {
+      "chemo_drug": "docetaxel",
+      "concurrent_med": "clarithromycin",
+      "reaction": "Febrile neutropenia",
+      "a": 18,
+      "b": 240,
+      "c": 7400,
+      "d": 907000,
+      "report_id": "synthetic:faers:docetaxel_clarithromycin"
+    },
+    {
+      "chemo_drug": "tamoxifen",
+      "concurrent_med": "paroxetine",
+      "reaction": "Breast cancer recurrent",
+      "a": 26,
+      "b": 410,
+      "c": 1900,
+      "d": 918000,
+      "report_id": "synthetic:faers:tamoxifen_paroxetine"
+    },
+    {
+      "chemo_drug": "doxorubicin",
+      "concurrent_med": "trastuzumab",
+      "reaction": "Cardiac failure",
+      "a": 73,
+      "b": 880,
+      "c": 5600,
+      "d": 911000,
+      "report_id": "synthetic:faers:doxorubicin_trastuzumab"
+    },
+    {
+      "chemo_drug": "cyclophosphamide",
+      "concurrent_med": "allopurinol",
+      "reaction": "Bone marrow failure",
+      "a": 15,
+      "b": 390,
+      "c": 2100,
+      "d": 918000,
+      "report_id": "synthetic:faers:cyclophosphamide_allopurinol"
+    },
+    {
+      "chemo_drug": "imatinib",
+      "concurrent_med": "warfarin",
+      "reaction": "Haemorrhage",
+      "a": 9,
+      "b": 260,
+      "c": 4100,
+      "d": 915000,
+      "report_id": "synthetic:faers:imatinib_warfarin"
+    },
+    {
+      "chemo_drug": "gemcitabine",
+      "concurrent_med": "warfarin",
+      "reaction": "International normalised ratio increased",
+      "a": 2,
+      "b": 640,
+      "c": 2650,
+      "d": 920000,
+      "report_id": "synthetic:faers:gemcitabine_warfarin"
+    },
+    {
+      "chemo_drug": "carboplatin",
+      "concurrent_med": "atorvastatin",
+      "reaction": "Myalgia",
+      "a": 4,
+      "b": 1500,
+      "c": 12000,
+      "d": 900000,
+      "report_id": "synthetic:faers:carboplatin_atorvastatin"
+    },
+    {
+      "chemo_drug": "paclitaxel",
+      "concurrent_med": "metformin",
+      "reaction": "Peripheral neuropathy",
+      "a": 7,
+      "b": 2100,
+      "c": 15000,
+      "d": 898000,
+      "report_id": "synthetic:faers:paclitaxel_metformin"
+    }
+  ]
+}

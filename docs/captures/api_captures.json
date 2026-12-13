@@ -1,0 +1,2764 @@
+{
+ "captured_at_utc": "2026-12-13T16:55:54+00:00",
+ "api_base": "http://127.0.0.1:8000",
+ "health": {
+  "status": "ok",
+  "kg_nodes": 153,
+  "kg_edges": 281,
+  "node_kind_counts": {
+   "CancerCondition": 13,
+   "ChemoDrug": 49,
+   "IndianHerb": 16,
+   "MetabolicEnzyme": 8,
+   "Phytochemical": 17,
+   "Regimen": 50
+  },
+  "edge_rel_counts": {
+   "CONTAINS": 99,
+   "CONTAINS_COMPOUND": 17,
+   "HAS_FDA_INDICATION": 73,
+   "INHIBITS": 15,
+   "METABOLIZED_BY": 27,
+   "TREATED_BY": 50
+  },
+  "cyp450_models": {
+   "CYP3A4": "lgbm_cyp3a4_v1",
+   "CYP2D6": "lgbm_cyp2d6_v1",
+   "CYP2C9": "lgbm_cyp2c9_v1",
+   "CYP2C19": "lgbm_cyp2c19_v1",
+   "CYP1A2": "lgbm_cyp1a2_v1"
+  },
+  "llm_provider": "gemini",
+  "llm_model": "gemini-3.5-flash-lite",
+  "llm_configured": false,
+  "data_provenance": {
+   "openfda": "real_download",
+   "hemonc_regimens": "SYNTHETIC_FIXTURE",
+   "hemonc_drug_and_condition_identity": "real_download",
+   "imppat": "SYNTHETIC_FIXTURE",
+   "cyp450_bioassay": "real_download"
+  },
+  "load_errors": []
+ },
+ "catalog_regimens": {
+  "conditions": [
+   {
+    "condition_id": "cond:all",
+    "name": "Acute lymphoblastic leukemia",
+    "site": "leukemia",
+    "regimen_count": 2
+   },
+   {
+    "condition_id": "cond:aml",
+    "name": "Acute myeloid leukemia",
+    "site": "leukemia",
+    "regimen_count": 3
+   },
+   {
+    "condition_id": "cond:breast_ca",
+    "name": "Breast carcinoma",
+    "site": "breast",
+    "regimen_count": 7
+   },
+   {
+    "condition_id": "cond:cervical_ca",
+    "name": "Cervical carcinoma",
+    "site": "cervical",
+    "regimen_count": 2
+   },
+   {
+    "condition_id": "cond:cml",
+    "name": "Chronic myeloid leukemia",
+    "site": "leukemia",
+    "regimen_count": 3
+   },
+   {
+    "condition_id": "cond:colorectal_ca",
+    "name": "Colorectal carcinoma",
+    "site": "gi",
+    "regimen_count": 5
+   },
+   {
+    "condition_id": "cond:nhl_dlbcl",
+    "name": "Diffuse large B-cell lymphoma",
+    "site": "lymphoma",
+    "regimen_count": 3
+   },
+   {
+    "condition_id": "cond:esophageal_ca",
+    "name": "Esophageal carcinoma",
+    "site": "gi",
+    "regimen_count": 2
+   },
+   {
+    "condition_id": "cond:gallbladder_ca",
+    "name": "Gallbladder carcinoma",
+    "site": "gallbladder",
+    "regimen_count": 5
+   },
+   {
+    "condition_id": "cond:gastric_ca",
+    "name": "Gastric adenocarcinoma",
+    "site": "gi",
+    "regimen_count": 3
+   },
+   {
+    "condition_id": "cond:nsclc",
+    "name": "Non-small cell lung carcinoma",
+    "site": "lung",
+    "regimen_count": 6
+   },
+   {
+    "condition_id": "cond:oral_scc",
+    "name": "Oral cavity squamous cell carcinoma",
+    "site": "oral",
+    "regimen_count": 5
+   },
+   {
+    "condition_id": "cond:ovarian_ca",
+    "name": "Ovarian carcinoma",
+    "site": "ovarian",
+    "regimen_count": 4
+   }
+  ],
+  "regimens": [
+   {
+    "regimen_id": "reg:maintenance_6mp_mtx",
+    "name": "6-MP/Methotrexate maintenance",
+    "condition_id": "cond:all",
+    "condition_name": "Acute lymphoblastic leukemia",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "mercaptopurine",
+     "methotrexate"
+    ],
+    "evidence_studies": 13,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:hyper_cvad",
+    "name": "Hyper-CVAD part A",
+    "condition_id": "cond:all",
+    "condition_name": "Acute lymphoblastic leukemia",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cyclophosphamide",
+     "dexamethasone",
+     "doxorubicin",
+     "vincristine"
+    ],
+    "evidence_studies": 11,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:7_3_aml",
+    "name": "7+3 induction",
+    "condition_id": "cond:aml",
+    "condition_name": "Acute myeloid leukemia",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cytarabine",
+     "daunorubicin"
+    ],
+    "evidence_studies": 16,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:azacitidine_aml",
+    "name": "Azacitidine",
+    "condition_id": "cond:aml",
+    "condition_name": "Acute myeloid leukemia",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "azacitidine"
+    ],
+    "evidence_studies": 7,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:hidac",
+    "name": "HiDAC consolidation",
+    "condition_id": "cond:aml",
+    "condition_name": "Acute myeloid leukemia",
+    "treatment_line": "2L",
+    "intent": "curative",
+    "drugs": [
+     "cytarabine"
+    ],
+    "evidence_studies": 9,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:ac_t",
+    "name": "AC-T",
+    "condition_id": "cond:breast_ca",
+    "condition_name": "Breast carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cyclophosphamide",
+     "doxorubicin",
+     "paclitaxel"
+    ],
+    "evidence_studies": 18,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:ec_t",
+    "name": "EC-T",
+    "condition_id": "cond:breast_ca",
+    "condition_name": "Breast carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cyclophosphamide",
+     "epirubicin",
+     "paclitaxel"
+    ],
+    "evidence_studies": 8,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:letrozole_adj",
+    "name": "Letrozole adjuvant",
+    "condition_id": "cond:breast_ca",
+    "condition_name": "Breast carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "letrozole"
+    ],
+    "evidence_studies": 16,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:tc_breast",
+    "name": "TC (docetaxel/cyclophosphamide)",
+    "condition_id": "cond:breast_ca",
+    "condition_name": "Breast carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cyclophosphamide",
+     "docetaxel"
+    ],
+    "evidence_studies": 10,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:tamoxifen_adj",
+    "name": "Tamoxifen adjuvant",
+    "condition_id": "cond:breast_ca",
+    "condition_name": "Breast carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "tamoxifen"
+    ],
+    "evidence_studies": 21,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:trastuzumab_paclitaxel",
+    "name": "Trastuzumab/Paclitaxel",
+    "condition_id": "cond:breast_ca",
+    "condition_name": "Breast carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "paclitaxel",
+     "trastuzumab"
+    ],
+    "evidence_studies": 12,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:capecitabine_mono_breast",
+    "name": "Capecitabine monotherapy",
+    "condition_id": "cond:breast_ca",
+    "condition_name": "Breast carcinoma",
+    "treatment_line": "2L",
+    "intent": "palliative",
+    "drugs": [
+     "capecitabine"
+    ],
+    "evidence_studies": 7,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:carbo_paclitaxel_cervix",
+    "name": "Carboplatin/Paclitaxel",
+    "condition_id": "cond:cervical_ca",
+    "condition_name": "Cervical carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "carboplatin",
+     "paclitaxel"
+    ],
+    "evidence_studies": 7,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:cisplatin_crt_cervix",
+    "name": "Cisplatin chemoradiation",
+    "condition_id": "cond:cervical_ca",
+    "condition_name": "Cervical carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cisplatin"
+    ],
+    "evidence_studies": 14,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:dasatinib_cml",
+    "name": "Dasatinib",
+    "condition_id": "cond:cml",
+    "condition_name": "Chronic myeloid leukemia",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "dasatinib"
+    ],
+    "evidence_studies": 12,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:imatinib_cml",
+    "name": "Imatinib",
+    "condition_id": "cond:cml",
+    "condition_name": "Chronic myeloid leukemia",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "imatinib"
+    ],
+    "evidence_studies": 20,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:nilotinib_cml",
+    "name": "Nilotinib",
+    "condition_id": "cond:cml",
+    "condition_name": "Chronic myeloid leukemia",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "nilotinib"
+    ],
+    "evidence_studies": 11,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:capox",
+    "name": "CAPOX",
+    "condition_id": "cond:colorectal_ca",
+    "condition_name": "Colorectal carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "capecitabine",
+     "oxaliplatin"
+    ],
+    "evidence_studies": 12,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:folfiri",
+    "name": "FOLFIRI",
+    "condition_id": "cond:colorectal_ca",
+    "condition_name": "Colorectal carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "fluorouracil",
+     "irinotecan"
+    ],
+    "evidence_studies": 15,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:folfox6",
+    "name": "mFOLFOX6",
+    "condition_id": "cond:colorectal_ca",
+    "condition_name": "Colorectal carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "fluorouracil",
+     "oxaliplatin"
+    ],
+    "evidence_studies": 17,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:folfox_bev",
+    "name": "mFOLFOX6/Bevacizumab",
+    "condition_id": "cond:colorectal_ca",
+    "condition_name": "Colorectal carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "bevacizumab",
+     "fluorouracil",
+     "oxaliplatin"
+    ],
+    "evidence_studies": 11,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:capecitabine_mono_crc",
+    "name": "Capecitabine monotherapy",
+    "condition_id": "cond:colorectal_ca",
+    "condition_name": "Colorectal carcinoma",
+    "treatment_line": "2L",
+    "intent": "palliative",
+    "drugs": [
+     "capecitabine"
+    ],
+    "evidence_studies": 6,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:chop",
+    "name": "CHOP",
+    "condition_id": "cond:nhl_dlbcl",
+    "condition_name": "Diffuse large B-cell lymphoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cyclophosphamide",
+     "doxorubicin",
+     "prednisone",
+     "vincristine"
+    ],
+    "evidence_studies": 15,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:rchop",
+    "name": "R-CHOP",
+    "condition_id": "cond:nhl_dlbcl",
+    "condition_name": "Diffuse large B-cell lymphoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cyclophosphamide",
+     "doxorubicin",
+     "prednisone",
+     "rituximab",
+     "vincristine"
+    ],
+    "evidence_studies": 22,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:rcvp",
+    "name": "R-CVP",
+    "condition_id": "cond:nhl_dlbcl",
+    "condition_name": "Diffuse large B-cell lymphoma",
+    "treatment_line": "2L",
+    "intent": "palliative",
+    "drugs": [
+     "cyclophosphamide",
+     "prednisone",
+     "rituximab",
+     "vincristine"
+    ],
+    "evidence_studies": 8,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:carbo_paclitaxel_esoph",
+    "name": "Carboplatin/Paclitaxel",
+    "condition_id": "cond:esophageal_ca",
+    "condition_name": "Esophageal carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "carboplatin",
+     "paclitaxel"
+    ],
+    "evidence_studies": 9,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:cf_esoph",
+    "name": "Cisplatin/5-FU",
+    "condition_id": "cond:esophageal_ca",
+    "condition_name": "Esophageal carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cisplatin",
+     "fluorouracil"
+    ],
+    "evidence_studies": 12,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:capecitabine_mono_gb",
+    "name": "Capecitabine monotherapy",
+    "condition_id": "cond:gallbladder_ca",
+    "condition_name": "Gallbladder carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "capecitabine"
+    ],
+    "evidence_studies": 4,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:gemcitabine_carboplatin",
+    "name": "Gemcitabine/Carboplatin",
+    "condition_id": "cond:gallbladder_ca",
+    "condition_name": "Gallbladder carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "carboplatin",
+     "gemcitabine"
+    ],
+    "evidence_studies": 5,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:gemcitabine_cisplatin",
+    "name": "Gemcitabine/Cisplatin",
+    "condition_id": "cond:gallbladder_ca",
+    "condition_name": "Gallbladder carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "cisplatin",
+     "gemcitabine"
+    ],
+    "evidence_studies": 12,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:gemcitabine_oxaliplatin",
+    "name": "Gemcitabine/Oxaliplatin",
+    "condition_id": "cond:gallbladder_ca",
+    "condition_name": "Gallbladder carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "gemcitabine",
+     "oxaliplatin"
+    ],
+    "evidence_studies": 9,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:folfox_gb",
+    "name": "mFOLFOX6",
+    "condition_id": "cond:gallbladder_ca",
+    "condition_name": "Gallbladder carcinoma",
+    "treatment_line": "2L",
+    "intent": "palliative",
+    "drugs": [
+     "fluorouracil",
+     "oxaliplatin"
+    ],
+    "evidence_studies": 6,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:capox_gastric",
+    "name": "CAPOX",
+    "condition_id": "cond:gastric_ca",
+    "condition_name": "Gastric adenocarcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "capecitabine",
+     "oxaliplatin"
+    ],
+    "evidence_studies": 10,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:dcf_gastric",
+    "name": "DCF",
+    "condition_id": "cond:gastric_ca",
+    "condition_name": "Gastric adenocarcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "cisplatin",
+     "docetaxel",
+     "fluorouracil"
+    ],
+    "evidence_studies": 9,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:folfox_gastric",
+    "name": "mFOLFOX6",
+    "condition_id": "cond:gastric_ca",
+    "condition_name": "Gastric adenocarcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "fluorouracil",
+     "oxaliplatin"
+    ],
+    "evidence_studies": 8,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:gefitinib_nsclc",
+    "name": "Gefitinib",
+    "condition_id": "cond:nsclc",
+    "condition_name": "Non-small cell lung carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "gefitinib"
+    ],
+    "evidence_studies": 10,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:osimertinib_nsclc",
+    "name": "Osimertinib",
+    "condition_id": "cond:nsclc",
+    "condition_name": "Non-small cell lung carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "osimertinib"
+    ],
+    "evidence_studies": 9,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:paclitaxel_carbo_nsclc",
+    "name": "Paclitaxel/Carboplatin",
+    "condition_id": "cond:nsclc",
+    "condition_name": "Non-small cell lung carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "carboplatin",
+     "paclitaxel"
+    ],
+    "evidence_studies": 13,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:pem_carbo_nsclc",
+    "name": "Pemetrexed/Carboplatin",
+    "condition_id": "cond:nsclc",
+    "condition_name": "Non-small cell lung carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "carboplatin",
+     "pemetrexed"
+    ],
+    "evidence_studies": 14,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:pem_cis_nsclc",
+    "name": "Pemetrexed/Cisplatin",
+    "condition_id": "cond:nsclc",
+    "condition_name": "Non-small cell lung carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "cisplatin",
+     "pemetrexed"
+    ],
+    "evidence_studies": 12,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:etoposide_cis_nsclc",
+    "name": "Etoposide/Cisplatin",
+    "condition_id": "cond:nsclc",
+    "condition_name": "Non-small cell lung carcinoma",
+    "treatment_line": "2L",
+    "intent": "palliative",
+    "drugs": [
+     "cisplatin",
+     "etoposide"
+    ],
+    "evidence_studies": 7,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:carbo_5fu",
+    "name": "Carboplatin/5-FU",
+    "condition_id": "cond:oral_scc",
+    "condition_name": "Oral cavity squamous cell carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "carboplatin",
+     "fluorouracil"
+    ],
+    "evidence_studies": 6,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:pf",
+    "name": "PF (cisplatin/5-FU)",
+    "condition_id": "cond:oral_scc",
+    "condition_name": "Oral cavity squamous cell carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cisplatin",
+     "fluorouracil"
+    ],
+    "evidence_studies": 11,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:paclitaxel_carbo_oral",
+    "name": "Paclitaxel/Carboplatin",
+    "condition_id": "cond:oral_scc",
+    "condition_name": "Oral cavity squamous cell carcinoma",
+    "treatment_line": "1L",
+    "intent": "palliative",
+    "drugs": [
+     "carboplatin",
+     "paclitaxel"
+    ],
+    "evidence_studies": 7,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:tpf",
+    "name": "TPF",
+    "condition_id": "cond:oral_scc",
+    "condition_name": "Oral cavity squamous cell carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cisplatin",
+     "docetaxel",
+     "fluorouracil"
+    ],
+    "evidence_studies": 14,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:weekly_cisplatin_crt",
+    "name": "Weekly cisplatin chemoradiation",
+    "condition_id": "cond:oral_scc",
+    "condition_name": "Oral cavity squamous cell carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cisplatin"
+    ],
+    "evidence_studies": 9,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:carbo_docetaxel_ov",
+    "name": "Carboplatin/Docetaxel",
+    "condition_id": "cond:ovarian_ca",
+    "condition_name": "Ovarian carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "carboplatin",
+     "docetaxel"
+    ],
+    "evidence_studies": 8,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:carbo_paclitaxel_ov",
+    "name": "Carboplatin/Paclitaxel",
+    "condition_id": "cond:ovarian_ca",
+    "condition_name": "Ovarian carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "carboplatin",
+     "paclitaxel"
+    ],
+    "evidence_studies": 19,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:cisplatin_paclitaxel_ov",
+    "name": "Cisplatin/Paclitaxel",
+    "condition_id": "cond:ovarian_ca",
+    "condition_name": "Ovarian carcinoma",
+    "treatment_line": "1L",
+    "intent": "curative",
+    "drugs": [
+     "cisplatin",
+     "paclitaxel"
+    ],
+    "evidence_studies": 13,
+    "provenance": "SYNTHETIC_FIXTURE"
+   },
+   {
+    "regimen_id": "reg:olaparib_maint",
+    "name": "Olaparib maintenance",
+    "condition_id": "cond:ovarian_ca",
+    "condition_name": "Ovarian carcinoma",
+    "treatment_line": "2L",
+    "intent": "palliative",
+    "drugs": [
+     "olaparib"
+    ],
+    "evidence_studies": 6,
+    "provenance": "SYNTHETIC_FIXTURE"
+   }
+  ],
+  "drugs": [
+   "azacitidine",
+   "bevacizumab",
+   "capecitabine",
+   "carboplatin",
+   "cisplatin",
+   "cyclophosphamide",
+   "cytarabine",
+   "dasatinib",
+   "daunorubicin",
+   "dexamethasone",
+   "docetaxel",
+   "doxorubicin",
+   "epirubicin",
+   "etoposide",
+   "fluorouracil",
+   "gefitinib",
+   "gemcitabine",
+   "imatinib",
+   "irinotecan",
+   "letrozole",
+   "mercaptopurine",
+   "methotrexate",
+   "nilotinib",
+   "olaparib",
+   "osimertinib",
+   "oxaliplatin",
+   "paclitaxel",
+   "pemetrexed",
+   "prednisone",
+   "rituximab",
+   "tamoxifen",
+   "trastuzumab",
+   "vincristine"
+  ],
+  "provenance": "SYNTHETIC_FIXTURE - every row in this catalogue is a labelled fixture, not real data"
+ },
+ "catalog_herbs": [
+  {
+   "herb_id": "herb:allium_sativum",
+   "botanical_name": "Allium sativum",
+   "common_names": [
+    "garlic",
+    "lahsun",
+    "rasona"
+   ],
+   "plant_part": "bulb",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:berberis_aristata",
+   "botanical_name": "Berberis aristata",
+   "common_names": [
+    "indian barberry",
+    "daruharidra",
+    "rasaut"
+   ],
+   "plant_part": "root bark",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:capsicum_annuum",
+   "botanical_name": "Capsicum annuum",
+   "common_names": [
+    "chilli",
+    "mirchi",
+    "lal mirch"
+   ],
+   "plant_part": "fruit",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:curcuma_longa",
+   "botanical_name": "Curcuma longa",
+   "common_names": [
+    "turmeric",
+    "haldi",
+    "haridra"
+   ],
+   "plant_part": "rhizome",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:emblica_officinalis",
+   "botanical_name": "Emblica officinalis",
+   "common_names": [
+    "indian gooseberry",
+    "amla",
+    "amalaki"
+   ],
+   "plant_part": "fruit",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:glycyrrhiza_glabra",
+   "botanical_name": "Glycyrrhiza glabra",
+   "common_names": [
+    "licorice",
+    "mulethi",
+    "yashtimadhu"
+   ],
+   "plant_part": "root",
+   "phytochemical_count": 2,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:hypericum_perforatum",
+   "botanical_name": "Hypericum perforatum",
+   "common_names": [
+    "st john's wort",
+    "basant"
+   ],
+   "plant_part": "aerial part",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:nigella_sativa",
+   "botanical_name": "Nigella sativa",
+   "common_names": [
+    "black cumin",
+    "kalonji"
+   ],
+   "plant_part": "seed",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:ocimum_tenuiflorum",
+   "botanical_name": "Ocimum tenuiflorum",
+   "common_names": [
+    "holy basil",
+    "tulsi",
+    "tulasi"
+   ],
+   "plant_part": "leaf",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:piper_longum",
+   "botanical_name": "Piper longum",
+   "common_names": [
+    "long pepper",
+    "pippali"
+   ],
+   "plant_part": "fruit",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:piper_nigrum",
+   "botanical_name": "Piper nigrum",
+   "common_names": [
+    "black pepper",
+    "kali mirch",
+    "golmirch"
+   ],
+   "plant_part": "fruit",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:punica_granatum",
+   "botanical_name": "Punica granatum",
+   "common_names": [
+    "pomegranate",
+    "anar",
+    "dadima"
+   ],
+   "plant_part": "pericarp",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:rheum_emodi",
+   "botanical_name": "Rheum emodi",
+   "common_names": [
+    "indian rhubarb",
+    "revand chini"
+   ],
+   "plant_part": "rhizome",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:tinospora_cordifolia",
+   "botanical_name": "Tinospora cordifolia",
+   "common_names": [
+    "guduchi",
+    "giloy",
+    "amrita"
+   ],
+   "plant_part": "stem",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:withania_somnifera",
+   "botanical_name": "Withania somnifera",
+   "common_names": [
+    "ashwagandha",
+    "indian ginseng",
+    "asgandh"
+   ],
+   "plant_part": "root",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  },
+  {
+   "herb_id": "herb:zingiber_officinale",
+   "botanical_name": "Zingiber officinale",
+   "common_names": [
+    "ginger",
+    "adrak",
+    "shunthi"
+   ],
+   "plant_part": "rhizome",
+   "phytochemical_count": 1,
+   "provenance": "SYNTHETIC_FIXTURE"
+  }
+ ],
+ "requests": {
+  "oral-tpf": {
+   "patient": {
+    "age": 61,
+    "sex": "M",
+    "cancer_condition_id": "cond:oral_scc",
+    "treatment_line": "1L",
+    "labs": {
+     "crcl_ml_min": 48,
+     "bilirubin_mg_dl": 0.8,
+     "anc_k_ul": 1.1
+    },
+    "biomarkers_tested": [],
+    "comorbidities": [],
+    "concurrent_meds": []
+   },
+   "proposed_regimen_id": "reg:tpf",
+   "stockout_drugs": [
+    "cisplatin"
+   ],
+   "patient_herbs": [
+    "Piper nigrum"
+   ]
+  },
+  "breast-tc": {
+   "patient": {
+    "age": 54,
+    "sex": "F",
+    "cancer_condition_id": "cond:breast_ca",
+    "treatment_line": "1L",
+    "labs": {
+     "crcl_ml_min": 88,
+     "bilirubin_mg_dl": 1.1,
+     "anc_k_ul": 1.3
+    },
+    "biomarkers_tested": [
+     "HER2"
+    ],
+    "comorbidities": [],
+    "concurrent_meds": []
+   },
+   "proposed_regimen_id": "reg:tc_breast",
+   "stockout_drugs": [
+    "docetaxel"
+   ],
+   "patient_herbs": [
+    "Piper nigrum",
+    "Capsicum annuum"
+   ]
+  },
+  "gallbladder-gemcis": {
+   "patient": {
+    "age": 58,
+    "sex": "F",
+    "cancer_condition_id": "cond:gallbladder_ca",
+    "treatment_line": "1L",
+    "labs": {
+     "crcl_ml_min": 42,
+     "bilirubin_mg_dl": 1.4,
+     "anc_k_ul": 2.1
+    },
+    "biomarkers_tested": [
+     "HER2"
+    ],
+    "comorbidities": [
+     "chronic_kidney_disease"
+    ],
+    "concurrent_meds": [
+     "warfarin"
+    ]
+   },
+   "proposed_regimen_id": "reg:gemcitabine_cisplatin",
+   "stockout_drugs": [
+    "cisplatin"
+   ],
+   "patient_herbs": [
+    "Curcuma longa",
+    "Piper nigrum"
+   ]
+  },
+  "breast-tamoxifen": {
+   "patient": {
+    "age": 49,
+    "sex": "F",
+    "cancer_condition_id": "cond:breast_ca",
+    "treatment_line": "1L",
+    "labs": {
+     "crcl_ml_min": 95,
+     "bilirubin_mg_dl": 0.7,
+     "anc_k_ul": 4.2
+    },
+    "biomarkers_tested": [
+     "HER2",
+     "ER"
+    ],
+    "comorbidities": [],
+    "concurrent_meds": []
+   },
+   "proposed_regimen_id": "reg:tamoxifen_adj",
+   "stockout_drugs": [
+    "tamoxifen"
+   ],
+   "patient_herbs": [
+    "Piper nigrum"
+   ]
+  }
+ },
+ "analyses": {
+  "oral-tpf": {
+   "overall_risk": "CRITICAL",
+   "request_echo": {
+    "patient": {
+     "age": 61,
+     "sex": "M",
+     "cancer_condition_id": "cond:oral_scc",
+     "treatment_line": "1L",
+     "labs": {
+      "crcl_ml_min": 48.0,
+      "bilirubin_mg_dl": 0.8,
+      "anc_k_ul": 1.1
+     },
+     "biomarkers_tested": [],
+     "comorbidities": [],
+     "concurrent_meds": []
+    },
+    "proposed_regimen_id": "reg:tpf",
+    "stockout_drugs": [
+     "cisplatin"
+    ],
+    "patient_herbs": [
+     "Piper nigrum"
+    ]
+   },
+   "proposed_regimen_name": "TPF",
+   "proposed_regimen_drugs": [
+    "cisplatin",
+    "docetaxel",
+    "fluorouracil"
+   ],
+   "prosecutor_flags": [
+    {
+     "id": "v1_cisplatin_crcl",
+     "vector": "V1_CLINICAL",
+     "severity": "CRITICAL",
+     "title": "Cisplatin at CrCl 48.0 mL/min",
+     "mechanism": "Cisplatin carries cumulative, dose-related nephrotoxicity. The label contraindicates it in preexisting renal impairment, and the specification sets a CrCl floor of 60 mL/min.",
+     "recommended_action": "Do not give cisplatin at this creatinine clearance. Consider carboplatin with AUC dosing, or dose-adjust strictly per label with renal monitoring.",
+     "evidence_refs": [
+      "openfda:2bf8d2fb-80c8-401d-8e9b-d58463f5e954:contraindications_text",
+      "spec:3-vector-oncology-redteamer/phase3-vector1-thresholds"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:2bf8d2fb-80c8-401d-8e9b-d58463f5e954:contraindications_text",
+       "kind": "openfda_label",
+       "provenance": "real_download",
+       "text": "CONTRAINDICATIONS Cisplatin is contraindicated in patients with preexisting renal impairment."
+      },
+      {
+       "ref": "spec:3-vector-oncology-redteamer/phase3-vector1-thresholds",
+       "kind": "spec_assertion",
+       "provenance": "spec",
+       "text": "spec Phase 3: 'creatinine clearance < 60 mL/min warning for cisplatin'"
+      }
+     ]
+    },
+    {
+     "id": "v1_docetaxel_anc",
+     "vector": "V1_CLINICAL",
+     "severity": "CRITICAL",
+     "title": "Docetaxel at ANC 1.1 x10^3/uL",
+     "mechanism": "The docetaxel label states it must not be administered below 1500 neutrophils/mm3 because of treatment-related mortality from febrile neutropenia.",
+     "recommended_action": "Hold docetaxel and recheck the count. Treat only once the ANC has recovered above the label floor.",
+     "evidence_refs": [
+      "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7:boxed_warning"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7:boxed_warning",
+       "kind": "openfda_label",
+       "provenance": "real_download",
+       "text": "Do not administer Docetaxel Injection to patients with neutrophil counts of <1500 cells/mm 3 ."
+      }
+     ]
+    },
+    {
+     "id": "v1_fluorouracil_dpd",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "5-FU with no DPYD result on file",
+     "mechanism": "The fluorouracil boxed warning requires DPYD genotyping before initiation. Complete DPD deficiency can cause fatal toxicity, and no dose has been shown to be safe in it.",
+     "recommended_action": "Order DPYD genotyping before the first dose, or document why immediate treatment cannot wait.",
+     "evidence_refs": [
+      "openfda:199ef964-8a9b-403e-a2ae-759280b3d1d1:boxed_warning"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:199ef964-8a9b-403e-a2ae-759280b3d1d1:boxed_warning",
+       "kind": "openfda_label",
+       "provenance": "real_download",
+       "text": "WARNING: SERIOUS ADVERSE REACTIONS OR DEATH IN PATIENTS WITH COMPLETE DPD DEFICIENCY Increased Risk of Serious Adverse Reactions or Death in Patients with Complete DPD Deficiency Test patients for genetic variants of DPYD prior to initiating fluorouracil unless immediate treatment is necessary."
+      }
+     ]
+    }
+   ],
+   "shortage_substitutes": [
+    {
+     "regimen_id": "reg:carbo_5fu",
+     "regimen_name": "Carboplatin/5-FU",
+     "drugs": [
+      "carboplatin",
+      "fluorouracil"
+     ],
+     "penalty_score": 0.0985,
+     "penalty_breakdown": {
+      "intent_gap": 0.0,
+      "evidence_gap": 0.2814,
+      "toxicity_delta": 0.0,
+      "formula": "0.45*IntentGap + 0.35*EvidenceGap + 0.20*ToxicityDelta"
+     },
+     "evidence_studies": 6,
+     "evidence_studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count",
+     "treatment_line": "1L",
+     "intent": "curative",
+     "stock_safe": true,
+     "new_warning_count": 0,
+     "evidence_refs": [
+      "hemonc:SYNHEMONC0003"
+     ]
+    }
+   ],
+   "herb_sabotage_alerts": [
+    {
+     "herb": "Piper nigrum",
+     "herb_common_names": [
+      "black pepper",
+      "kali mirch",
+      "golmirch"
+     ],
+     "phytochemical": "Piperine",
+     "phytochemical_id": "SYNIMPHY00001",
+     "enzyme": "CYP3A4",
+     "target_drug": "docetaxel",
+     "failure_mode": "TOXICITY_AMPLIFICATION",
+     "inhibition_prob": 0.823,
+     "enzyme_weight": 1.0,
+     "path_risk_score": 0.823,
+     "severity": "CRITICAL",
+     "mechanism": "Piperine from Piper nigrum inhibits CYP3A4 (p = 0.82). The docetaxel label states that CYP3A4 is a primary clearance pathway for docetaxel, so inhibiting it raises exposure to docetaxel.",
+     "pause_guidance": "Ask the patient to stop Piper nigrum before and during docetaxel, and watch for the toxicities on the docetaxel label. With the clearance pathway inhibited, a standard dose behaves like a larger one.",
+     "model_version": "lgbm_cyp3a4_v1",
+     "evidence_refs": [
+      "spec:3-vector-oncology-redteamer/phase2-acceptance",
+      "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+      "imppat:SYNIMPHY00001"
+     ],
+     "evidence": [
+      {
+       "ref": "spec:3-vector-oncology-redteamer/phase2-acceptance",
+       "kind": "spec_assertion",
+       "provenance": "spec",
+       "text": "Phase 2, Toxicity Amplification: 'piperine inhibiting CYP3A4 during docetaxel/paclitaxel therapy'"
+      },
+      {
+       "ref": "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+       "kind": "openfda_label",
+       "provenance": "real_download",
+       "text": "Metabolism Docetaxel is metabolized by the CYP3A4 isoenzyme in vitro [see Drug Interactions (7) ]."
+      },
+      {
+       "ref": "imppat:SYNIMPHY00001",
+       "kind": "imppat_phytochemical",
+       "provenance": "SYNTHETIC_FIXTURE",
+       "text": "Piper nigrum (black pepper, kali mirch, golmirch) contains Piperine."
+      }
+     ]
+    }
+   ],
+   "sabotage_subgraph": {
+    "nodes": [
+     {
+      "id": "herb:piper_nigrum",
+      "kind": "IndianHerb",
+      "label": "Piper nigrum",
+      "column": 0,
+      "provenance": "SYNTHETIC_FIXTURE"
+     },
+     {
+      "id": "chem:SYNIMPHY00001",
+      "kind": "Phytochemical",
+      "label": "Piperine",
+      "column": 1,
+      "provenance": "SYNTHETIC_FIXTURE"
+     },
+     {
+      "id": "enz:CYP3A4",
+      "kind": "MetabolicEnzyme",
+      "label": "CYP3A4",
+      "column": 2,
+      "provenance": null
+     },
+     {
+      "id": "drug:docetaxel",
+      "kind": "ChemoDrug",
+      "label": "docetaxel",
+      "column": 3,
+      "provenance": "real_download"
+     }
+    ],
+    "edges": [
+     {
+      "id": "herb:piper_nigrum->chem:SYNIMPHY00001",
+      "source": "herb:piper_nigrum",
+      "target": "chem:SYNIMPHY00001",
+      "rel": "CONTAINS_COMPOUND",
+      "label": "contains",
+      "failure_mode": null,
+      "probability": null
+     },
+     {
+      "id": "chem:SYNIMPHY00001->enz:CYP3A4",
+      "source": "chem:SYNIMPHY00001",
+      "target": "enz:CYP3A4",
+      "rel": "INHIBITS",
+      "label": "inhibits p=0.82",
+      "failure_mode": "TOXICITY_AMPLIFICATION",
+      "probability": 0.823
+     },
+     {
+      "id": "drug:docetaxel->enz:CYP3A4",
+      "source": "drug:docetaxel",
+      "target": "enz:CYP3A4",
+      "rel": "METABOLIZED_BY",
+      "label": "primary pathway",
+      "failure_mode": null,
+      "probability": null
+     }
+    ]
+   },
+   "llm_verification": {
+    "status": "NOT_RUN",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "narrative": null,
+    "citation_check_passed": null,
+    "invented_source_ids": [],
+    "detail": "No GEMINI_API_KEY is set, so the written brief was not generated. Every finding below is the deterministic result. Add a key to backend/.env, or set LLM_PROVIDER=ollama to use a local model."
+   },
+   "data_provenance": {
+    "sources": {
+     "openfda": "real_download",
+     "hemonc_regimens": "SYNTHETIC_FIXTURE",
+     "hemonc_drug_and_condition_identity": "real_download",
+     "imppat": "SYNTHETIC_FIXTURE",
+     "cyp450_bioassay": "real_download"
+    },
+    "synthetic_sources": [
+     "hemonc_regimens",
+     "imppat"
+    ],
+    "blocked_sources": {},
+    "warning": "Some of this analysis rests on labelled synthetic fixtures, not real data: hemonc_regimens, imppat. Findings that depend on them are marked SYNTHETIC_FIXTURE in their own citations and must not be read as real evidence."
+   },
+   "unresolved_checks": [
+    "Docetaxel: I could not check whether the bilirubin is above the laboratory's upper limit of normal, because no source supplies the number. The docetaxel label says 'Avoid the use of Docetaxel Injection in patients with bilirubin > upper limit of normal (ULN)', and the ULN itself is specific to each laboratory."
+   ],
+   "disclaimer": "Decision-Support Research Prototype - Clinician Verification Required",
+   "elapsed_ms": 90
+  },
+  "breast-tc": {
+   "overall_risk": "CRITICAL",
+   "request_echo": {
+    "patient": {
+     "age": 54,
+     "sex": "F",
+     "cancer_condition_id": "cond:breast_ca",
+     "treatment_line": "1L",
+     "labs": {
+      "crcl_ml_min": 88.0,
+      "bilirubin_mg_dl": 1.1,
+      "anc_k_ul": 1.3
+     },
+     "biomarkers_tested": [
+      "HER2"
+     ],
+     "comorbidities": [],
+     "concurrent_meds": []
+    },
+    "proposed_regimen_id": "reg:tc_breast",
+    "stockout_drugs": [
+     "docetaxel"
+    ],
+    "patient_herbs": [
+     "Piper nigrum",
+     "Capsicum annuum"
+    ]
+   },
+   "proposed_regimen_name": "TC (docetaxel/cyclophosphamide)",
+   "proposed_regimen_drugs": [
+    "cyclophosphamide",
+    "docetaxel"
+   ],
+   "prosecutor_flags": [
+    {
+     "id": "v1_docetaxel_anc",
+     "vector": "V1_CLINICAL",
+     "severity": "CRITICAL",
+     "title": "Docetaxel at ANC 1.3 x10^3/uL",
+     "mechanism": "The docetaxel label states it must not be administered below 1500 neutrophils/mm3 because of treatment-related mortality from febrile neutropenia.",
+     "recommended_action": "Hold docetaxel and recheck the count. Treat only once the ANC has recovered above the label floor.",
+     "evidence_refs": [
+      "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7:boxed_warning"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7:boxed_warning",
+       "kind": "openfda_label",
+       "provenance": "real_download",
+       "text": "Do not administer Docetaxel Injection to patients with neutrophil counts of <1500 cells/mm 3 ."
+      }
+     ]
+    }
+   ],
+   "shortage_substitutes": [
+    {
+     "regimen_id": "reg:letrozole_adj",
+     "regimen_name": "Letrozole adjuvant",
+     "drugs": [
+      "letrozole"
+     ],
+     "penalty_score": 0.0,
+     "penalty_breakdown": {
+      "intent_gap": 0.0,
+      "evidence_gap": 0.0,
+      "toxicity_delta": 0.0,
+      "formula": "0.45*IntentGap + 0.35*EvidenceGap + 0.20*ToxicityDelta"
+     },
+     "evidence_studies": 16,
+     "evidence_studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count",
+     "treatment_line": "1L",
+     "intent": "curative",
+     "stock_safe": true,
+     "new_warning_count": 0,
+     "evidence_refs": [
+      "hemonc:SYNHEMONC0015"
+     ]
+    }
+   ],
+   "herb_sabotage_alerts": [
+    {
+     "herb": "Capsicum annuum",
+     "herb_common_names": [
+      "chilli",
+      "mirchi",
+      "lal mirch"
+     ],
+     "phytochemical": "Capsaicin",
+     "phytochemical_id": "SYNIMPHY00014",
+     "enzyme": "CYP3A4",
+     "target_drug": "docetaxel",
+     "failure_mode": "TOXICITY_AMPLIFICATION",
+     "inhibition_prob": 0.8354,
+     "enzyme_weight": 1.0,
+     "path_risk_score": 0.8354,
+     "severity": "CRITICAL",
+     "mechanism": "Capsaicin from Capsicum annuum inhibits CYP3A4 (p = 0.84). The docetaxel label states that CYP3A4 is a primary clearance pathway for docetaxel, so inhibiting it raises exposure to docetaxel.",
+     "pause_guidance": "Ask the patient to stop Capsicum annuum before and during docetaxel, and watch for the toxicities on the docetaxel label. With the clearance pathway inhibited, a standard dose behaves like a larger one.",
+     "model_version": "lgbm_cyp3a4_v1",
+     "evidence_refs": [
+      "lgbm_cyp3a4_v1",
+      "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+      "imppat:SYNIMPHY00014"
+     ],
+     "evidence": [
+      {
+       "ref": "lgbm_cyp3a4_v1",
+       "kind": "cyp450_model",
+       "provenance": "real_download",
+       "text": "Capsaicin scored 0.835 for CYP3A4 inhibition from model lgbm_cyp3a4_v1, trained on PubChem AID 1851."
+      },
+      {
+       "ref": "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+       "kind": "openfda_label",
+       "provenance": "real_download",
+       "text": "Metabolism Docetaxel is metabolized by the CYP3A4 isoenzyme in vitro [see Drug Interactions (7) ]."
+      },
+      {
+       "ref": "imppat:SYNIMPHY00014",
+       "kind": "imppat_phytochemical",
+       "provenance": "SYNTHETIC_FIXTURE",
+       "text": "Capsicum annuum (chilli, mirchi, lal mirch) contains Capsaicin."
+      }
+     ]
+    },
+    {
+     "herb": "Piper nigrum",
+     "herb_common_names": [
+      "black pepper",
+      "kali mirch",
+      "golmirch"
+     ],
+     "phytochemical": "Piperine",
+     "phytochemical_id": "SYNIMPHY00001",
+     "enzyme": "CYP3A4",
+     "target_drug": "docetaxel",
+     "failure_mode": "TOXICITY_AMPLIFICATION",
+     "inhibition_prob": 0.823,
+     "enzyme_weight": 1.0,
+     "path_risk_score": 0.823,
+     "severity": "CRITICAL",
+     "mechanism": "Piperine from Piper nigrum inhibits CYP3A4 (p = 0.82). The docetaxel label states that CYP3A4 is a primary clearance pathway for docetaxel, so inhibiting it raises exposure to docetaxel.",
+     "pause_guidance": "Ask the patient to stop Piper nigrum before and during docetaxel, and watch for the toxicities on the docetaxel label. With the clearance pathway inhibited, a standard dose behaves like a larger one.",
+     "model_version": "lgbm_cyp3a4_v1",
+     "evidence_refs": [
+      "spec:3-vector-oncology-redteamer/phase2-acceptance",
+      "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+      "imppat:SYNIMPHY00001"
+     ],
+     "evidence": [
+      {
+       "ref": "spec:3-vector-oncology-redteamer/phase2-acceptance",
+       "kind": "spec_assertion",
+       "provenance": "spec",
+       "text": "Phase 2, Toxicity Amplification: 'piperine inhibiting CYP3A4 during docetaxel/paclitaxel therapy'"
+      },
+      {
+       "ref": "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+       "kind": "openfda_label",
+       "provenance": "real_download",
+       "text": "Metabolism Docetaxel is metabolized by the CYP3A4 isoenzyme in vitro [see Drug Interactions (7) ]."
+      },
+      {
+       "ref": "imppat:SYNIMPHY00001",
+       "kind": "imppat_phytochemical",
+       "provenance": "SYNTHETIC_FIXTURE",
+       "text": "Piper nigrum (black pepper, kali mirch, golmirch) contains Piperine."
+      }
+     ]
+    }
+   ],
+   "sabotage_subgraph": {
+    "nodes": [
+     {
+      "id": "herb:piper_nigrum",
+      "kind": "IndianHerb",
+      "label": "Piper nigrum",
+      "column": 0,
+      "provenance": "SYNTHETIC_FIXTURE"
+     },
+     {
+      "id": "chem:SYNIMPHY00001",
+      "kind": "Phytochemical",
+      "label": "Piperine",
+      "column": 1,
+      "provenance": "SYNTHETIC_FIXTURE"
+     },
+     {
+      "id": "enz:CYP3A4",
+      "kind": "MetabolicEnzyme",
+      "label": "CYP3A4",
+      "column": 2,
+      "provenance": null
+     },
+     {
+      "id": "drug:docetaxel",
+      "kind": "ChemoDrug",
+      "label": "docetaxel",
+      "column": 3,
+      "provenance": "real_download"
+     },
+     {
+      "id": "herb:capsicum_annuum",
+      "kind": "IndianHerb",
+      "label": "Capsicum annuum",
+      "column": 0,
+      "provenance": "SYNTHETIC_FIXTURE"
+     },
+     {
+      "id": "chem:SYNIMPHY00014",
+      "kind": "Phytochemical",
+      "label": "Capsaicin",
+      "column": 1,
+      "provenance": "SYNTHETIC_FIXTURE"
+     }
+    ],
+    "edges": [
+     {
+      "id": "herb:piper_nigrum->chem:SYNIMPHY00001",
+      "source": "herb:piper_nigrum",
+      "target": "chem:SYNIMPHY00001",
+      "rel": "CONTAINS_COMPOUND",
+      "label": "contains",
+      "failure_mode": null,
+      "probability": null
+     },
+     {
+      "id": "chem:SYNIMPHY00001->enz:CYP3A4",
+      "source": "chem:SYNIMPHY00001",
+      "target": "enz:CYP3A4",
+      "rel": "INHIBITS",
+      "label": "inhibits p=0.82",
+      "failure_mode": "TOXICITY_AMPLIFICATION",
+      "probability": 0.823
+     },
+     {
+      "id": "drug:docetaxel->enz:CYP3A4",
+      "source": "drug:docetaxel",
+      "target": "enz:CYP3A4",
+      "rel": "METABOLIZED_BY",
+      "label": "primary pathway",
+      "failure_mode": null,
+      "probability": null
+     },
+     {
+      "id": "herb:capsicum_annuum->chem:SYNIMPHY00014",
+      "source": "herb:capsicum_annuum",
+      "target": "chem:SYNIMPHY00014",
+      "rel": "CONTAINS_COMPOUND",
+      "label": "contains",
+      "failure_mode": null,
+      "probability": null
+     },
+     {
+      "id": "chem:SYNIMPHY00014->enz:CYP3A4",
+      "source": "chem:SYNIMPHY00014",
+      "target": "enz:CYP3A4",
+      "rel": "INHIBITS",
+      "label": "inhibits p=0.84",
+      "failure_mode": "TOXICITY_AMPLIFICATION",
+      "probability": 0.8354
+     }
+    ]
+   },
+   "llm_verification": {
+    "status": "NOT_RUN",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "narrative": null,
+    "citation_check_passed": null,
+    "invented_source_ids": [],
+    "detail": "No GEMINI_API_KEY is set, so the written brief was not generated. Every finding below is the deterministic result. Add a key to backend/.env, or set LLM_PROVIDER=ollama to use a local model."
+   },
+   "data_provenance": {
+    "sources": {
+     "openfda": "real_download",
+     "hemonc_regimens": "SYNTHETIC_FIXTURE",
+     "hemonc_drug_and_condition_identity": "real_download",
+     "imppat": "SYNTHETIC_FIXTURE",
+     "cyp450_bioassay": "real_download"
+    },
+    "synthetic_sources": [
+     "hemonc_regimens",
+     "imppat"
+    ],
+    "blocked_sources": {},
+    "warning": "Some of this analysis rests on labelled synthetic fixtures, not real data: hemonc_regimens, imppat. Findings that depend on them are marked SYNTHETIC_FIXTURE in their own citations and must not be read as real evidence."
+   },
+   "unresolved_checks": [
+    "Docetaxel: I could not check whether the bilirubin is above the laboratory's upper limit of normal, because no source supplies the number. The docetaxel label says 'Avoid the use of Docetaxel Injection in patients with bilirubin > upper limit of normal (ULN)', and the ULN itself is specific to each laboratory."
+   ],
+   "disclaimer": "Decision-Support Research Prototype - Clinician Verification Required",
+   "elapsed_ms": 5
+  },
+  "gallbladder-gemcis": {
+   "overall_risk": "CRITICAL",
+   "request_echo": {
+    "patient": {
+     "age": 58,
+     "sex": "F",
+     "cancer_condition_id": "cond:gallbladder_ca",
+     "treatment_line": "1L",
+     "labs": {
+      "crcl_ml_min": 42.0,
+      "bilirubin_mg_dl": 1.4,
+      "anc_k_ul": 2.1
+     },
+     "biomarkers_tested": [
+      "HER2"
+     ],
+     "comorbidities": [
+      "chronic_kidney_disease"
+     ],
+     "concurrent_meds": [
+      "warfarin"
+     ]
+    },
+    "proposed_regimen_id": "reg:gemcitabine_cisplatin",
+    "stockout_drugs": [
+     "cisplatin"
+    ],
+    "patient_herbs": [
+     "Curcuma longa",
+     "Piper nigrum"
+    ]
+   },
+   "proposed_regimen_name": "Gemcitabine/Cisplatin",
+   "proposed_regimen_drugs": [
+    "cisplatin",
+    "gemcitabine"
+   ],
+   "prosecutor_flags": [
+    {
+     "id": "v1_cisplatin_crcl",
+     "vector": "V1_CLINICAL",
+     "severity": "CRITICAL",
+     "title": "Cisplatin at CrCl 42.0 mL/min",
+     "mechanism": "Cisplatin carries cumulative, dose-related nephrotoxicity. The label contraindicates it in preexisting renal impairment, and the specification sets a CrCl floor of 60 mL/min.",
+     "recommended_action": "Do not give cisplatin at this creatinine clearance. Consider carboplatin with AUC dosing, or dose-adjust strictly per label with renal monitoring.",
+     "evidence_refs": [
+      "openfda:2bf8d2fb-80c8-401d-8e9b-d58463f5e954:contraindications_text",
+      "spec:3-vector-oncology-redteamer/phase3-vector1-thresholds"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:2bf8d2fb-80c8-401d-8e9b-d58463f5e954:contraindications_text",
+       "kind": "openfda_label",
+       "provenance": "real_download",
+       "text": "CONTRAINDICATIONS Cisplatin is contraindicated in patients with preexisting renal impairment."
+      },
+      {
+       "ref": "spec:3-vector-oncology-redteamer/phase3-vector1-thresholds",
+       "kind": "spec_assertion",
+       "provenance": "spec",
+       "text": "spec Phase 3: 'creatinine clearance < 60 mL/min warning for cisplatin'"
+      }
+     ]
+    },
+    {
+     "id": "v1_cisplatin_ckd",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Cisplatin with recorded chronic kidney disease",
+     "mechanism": "The cisplatin label lists preexisting renal impairment as a contraindication, independent of the measured clearance on the day.",
+     "recommended_action": "Review whether cisplatin is appropriate at all; a platinum substitution is usually preferred.",
+     "evidence_refs": [
+      "openfda:2bf8d2fb-80c8-401d-8e9b-d58463f5e954:contraindications_text"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:2bf8d2fb-80c8-401d-8e9b-d58463f5e954:contraindications_text",
+       "kind": "openfda_label",
+       "provenance": "real_download",
+       "text": "CONTRAINDICATIONS Cisplatin is contraindicated in patients with preexisting renal impairment."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_cisplatin_warfarin_international_normalised_ratio_increased",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "International Normalised Ratio Increased is reported 131.4 times as often when warfarin is taken with cisplatin",
+     "mechanism": "In FDA adverse-event reports, international normalised ratio increased appears 131.4 times as often among the 24 reports naming both cisplatin and warfarin as it does among reports of cisplatin without warfarin (PRR 92.3 against the whole database, chi-square 2168). This is a reporting pattern, not evidence that the combination caused it. 4 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while cisplatin is given, and watch for international normalised ratio increased.",
+     "evidence_refs": [
+      "openfda:faers:cisplatin+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:cisplatin+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for cisplatin with warfarin: a=24 reports of international normalised ratio increased on the pair, b=168 other reactions on the pair, c=28518 reports of international normalised ratio increased without the pair, d=21025449 remaining reports. PRR 92.28, chi-square 2168.2. Against cisplatin without warfarin, the reaction is reported 131.4 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_cisplatin_warfarin_drug_interaction",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Drug Interaction is reported 31.3 times as often when warfarin is taken with cisplatin",
+     "mechanism": "In FDA adverse-event reports, drug interaction appears 31.3 times as often among the 37 reports naming both cisplatin and warfarin as it does among reports of cisplatin without warfarin (PRR 23.5 against the whole database, chi-square 802). This is a reporting pattern, not evidence that the combination caused it. 4 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while cisplatin is given, and watch for drug interaction.",
+     "evidence_refs": [
+      "openfda:faers:cisplatin+warfarin:DRUG INTERACTION"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:cisplatin+warfarin:DRUG INTERACTION",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for cisplatin with warfarin: a=37 reports of drug interaction on the pair, b=155 other reactions on the pair, c=172969 reports of drug interaction without the pair, d=20880998 remaining reports. PRR 23.46, chi-square 801.9. Against cisplatin without warfarin, the reaction is reported 31.3 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_cisplatin_warfarin_neutropenic_sepsis",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Neutropenic Sepsis is reported 8.5 times as often when warfarin is taken with cisplatin",
+     "mechanism": "In FDA adverse-event reports, neutropenic sepsis appears 8.5 times as often among the 13 reports naming both cisplatin and warfarin as it does among reports of cisplatin without warfarin (PRR 199.7 against the whole database, chi-square 2567). This is a reporting pattern, not evidence that the combination caused it. 4 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while cisplatin is given, and watch for neutropenic sepsis.",
+     "evidence_refs": [
+      "openfda:faers:cisplatin+warfarin:NEUTROPENIC SEPSIS"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:cisplatin+warfarin:NEUTROPENIC SEPSIS",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for cisplatin with warfarin: a=13 reports of neutropenic sepsis on the pair, b=179 other reactions on the pair, c=7137 reports of neutropenic sepsis without the pair, d=21046830 remaining reports. PRR 199.74, chi-square 2566.9. Against cisplatin without warfarin, the reaction is reported 8.5 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_gemcitabine_warfarin_international_normalised_ratio_increased",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "International Normalised Ratio Increased is reported 339.6 times as often when warfarin is taken with gemcitabine",
+     "mechanism": "In FDA adverse-event reports, international normalised ratio increased appears 339.6 times as often among the 46 reports naming both gemcitabine and warfarin as it does among reports of gemcitabine without warfarin (PRR 170.8 against the whole database, chi-square 7762). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while gemcitabine is given, and watch for international normalised ratio increased.",
+     "evidence_refs": [
+      "openfda:faers:gemcitabine+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:gemcitabine+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for gemcitabine with warfarin: a=46 reports of international normalised ratio increased on the pair, b=153 other reactions on the pair, c=28496 reports of international normalised ratio increased without the pair, d=21025464 remaining reports. PRR 170.79, chi-square 7762.5. Against gemcitabine without warfarin, the reaction is reported 339.6 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_gemcitabine_warfarin_drug_interaction",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Drug Interaction is reported 47.8 times as often when warfarin is taken with gemcitabine",
+     "mechanism": "In FDA adverse-event reports, drug interaction appears 47.8 times as often among the 48 reports naming both gemcitabine and warfarin as it does among reports of gemcitabine without warfarin (PRR 29.4 against the whole database, chi-square 1326). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while gemcitabine is given, and watch for drug interaction.",
+     "evidence_refs": [
+      "openfda:faers:gemcitabine+warfarin:DRUG INTERACTION"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:gemcitabine+warfarin:DRUG INTERACTION",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for gemcitabine with warfarin: a=48 reports of drug interaction on the pair, b=151 other reactions on the pair, c=172958 reports of drug interaction without the pair, d=20881002 remaining reports. PRR 29.36, chi-square 1325.5. Against gemcitabine without warfarin, the reaction is reported 47.8 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_gemcitabine_warfarin_haematoma",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Haematoma is reported 37.0 times as often when warfarin is taken with gemcitabine",
+     "mechanism": "In FDA adverse-event reports, haematoma appears 37.0 times as often among the 13 reports naming both gemcitabine and warfarin as it does among reports of gemcitabine without warfarin (PRR 17.2 against the whole database, chi-square 199). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while gemcitabine is given, and watch for haematoma.",
+     "evidence_refs": [
+      "openfda:faers:gemcitabine+warfarin:HAEMATOMA"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:gemcitabine+warfarin:HAEMATOMA",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for gemcitabine with warfarin: a=13 reports of haematoma on the pair, b=186 other reactions on the pair, c=79960 reports of haematoma without the pair, d=20974000 remaining reports. PRR 17.20, chi-square 199.1. Against gemcitabine without warfarin, the reaction is reported 37.0 times as often."
+      }
+     ]
+    }
+   ],
+   "shortage_substitutes": [
+    {
+     "regimen_id": "reg:gemcitabine_oxaliplatin",
+     "regimen_name": "Gemcitabine/Oxaliplatin",
+     "drugs": [
+      "gemcitabine",
+      "oxaliplatin"
+     ],
+     "penalty_score": 0.0358,
+     "penalty_breakdown": {
+      "intent_gap": 0.0,
+      "evidence_gap": 0.1023,
+      "toxicity_delta": 0.0,
+      "formula": "0.45*IntentGap + 0.35*EvidenceGap + 0.20*ToxicityDelta"
+     },
+     "evidence_studies": 9,
+     "evidence_studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count",
+     "treatment_line": "1L",
+     "intent": "palliative",
+     "stock_safe": true,
+     "new_warning_count": 0,
+     "evidence_refs": [
+      "hemonc:SYNHEMONC0007"
+     ]
+    },
+    {
+     "regimen_id": "reg:gemcitabine_carboplatin",
+     "regimen_name": "Gemcitabine/Carboplatin",
+     "drugs": [
+      "carboplatin",
+      "gemcitabine"
+     ],
+     "penalty_score": 0.1055,
+     "penalty_breakdown": {
+      "intent_gap": 0.0,
+      "evidence_gap": 0.3014,
+      "toxicity_delta": 0.0,
+      "formula": "0.45*IntentGap + 0.35*EvidenceGap + 0.20*ToxicityDelta"
+     },
+     "evidence_studies": 5,
+     "evidence_studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count",
+     "treatment_line": "1L",
+     "intent": "palliative",
+     "stock_safe": true,
+     "new_warning_count": 0,
+     "evidence_refs": [
+      "hemonc:SYNHEMONC0008"
+     ]
+    }
+   ],
+   "herb_sabotage_alerts": [],
+   "sabotage_subgraph": {
+    "nodes": [],
+    "edges": []
+   },
+   "llm_verification": {
+    "status": "NOT_RUN",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "narrative": null,
+    "citation_check_passed": null,
+    "invented_source_ids": [],
+    "detail": "No GEMINI_API_KEY is set, so the written brief was not generated. Every finding below is the deterministic result. Add a key to backend/.env, or set LLM_PROVIDER=ollama to use a local model."
+   },
+   "data_provenance": {
+    "sources": {
+     "openfda": "real_download",
+     "hemonc_regimens": "SYNTHETIC_FIXTURE",
+     "hemonc_drug_and_condition_identity": "real_download",
+     "imppat": "SYNTHETIC_FIXTURE",
+     "cyp450_bioassay": "real_download"
+    },
+    "synthetic_sources": [
+     "hemonc_regimens",
+     "imppat"
+    ],
+    "blocked_sources": {},
+    "warning": "Some of this analysis rests on labelled synthetic fixtures, not real data: hemonc_regimens, imppat. Findings that depend on them are marked SYNTHETIC_FIXTURE in their own citations and must not be read as real evidence."
+   },
+   "unresolved_checks": [],
+   "disclaimer": "Decision-Support Research Prototype - Clinician Verification Required",
+   "elapsed_ms": 13
+  },
+  "breast-tamoxifen": {
+   "overall_risk": "CRITICAL",
+   "request_echo": {
+    "patient": {
+     "age": 49,
+     "sex": "F",
+     "cancer_condition_id": "cond:breast_ca",
+     "treatment_line": "1L",
+     "labs": {
+      "crcl_ml_min": 95.0,
+      "bilirubin_mg_dl": 0.7,
+      "anc_k_ul": 4.2
+     },
+     "biomarkers_tested": [
+      "HER2",
+      "ER"
+     ],
+     "comorbidities": [],
+     "concurrent_meds": []
+    },
+    "proposed_regimen_id": "reg:tamoxifen_adj",
+    "stockout_drugs": [
+     "tamoxifen"
+    ],
+    "patient_herbs": [
+     "Piper nigrum"
+    ]
+   },
+   "proposed_regimen_name": "Tamoxifen adjuvant",
+   "proposed_regimen_drugs": [
+    "tamoxifen"
+   ],
+   "prosecutor_flags": [],
+   "shortage_substitutes": [
+    {
+     "regimen_id": "reg:letrozole_adj",
+     "regimen_name": "Letrozole adjuvant",
+     "drugs": [
+      "letrozole"
+     ],
+     "penalty_score": 0.0292,
+     "penalty_breakdown": {
+      "intent_gap": 0.0,
+      "evidence_gap": 0.0834,
+      "toxicity_delta": 0.0,
+      "formula": "0.45*IntentGap + 0.35*EvidenceGap + 0.20*ToxicityDelta"
+     },
+     "evidence_studies": 16,
+     "evidence_studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count",
+     "treatment_line": "1L",
+     "intent": "curative",
+     "stock_safe": true,
+     "new_warning_count": 0,
+     "evidence_refs": [
+      "hemonc:SYNHEMONC0015"
+     ]
+    }
+   ],
+   "herb_sabotage_alerts": [
+    {
+     "herb": "Piper nigrum",
+     "herb_common_names": [
+      "black pepper",
+      "kali mirch",
+      "golmirch"
+     ],
+     "phytochemical": "Piperine",
+     "phytochemical_id": "SYNIMPHY00001",
+     "enzyme": "CYP2D6",
+     "target_drug": "tamoxifen",
+     "failure_mode": "EFFICACY_NEUTRALIZATION",
+     "inhibition_prob": 0.8385,
+     "enzyme_weight": 1.0,
+     "path_risk_score": 0.8385,
+     "severity": "CRITICAL",
+     "mechanism": "Piperine from Piper nigrum inhibits CYP2D6 (p = 0.84). The tamoxifen label states that CYP2D6 is a primary clearance pathway that activates tamoxifen, so inhibiting it reduces the active metabolite.",
+     "pause_guidance": "Ask the patient to stop Piper nigrum before and during tamoxifen. While the enzyme is inhibited, tamoxifen may not be converted to its active form, so the course can look uneventful and still do little.",
+     "model_version": "lgbm_cyp2d6_v1",
+     "evidence_refs": [
+      "lgbm_cyp2d6_v1",
+      "spec:3-vector-oncology-redteamer/phase1-canonical-edge-tuples",
+      "imppat:SYNIMPHY00001"
+     ],
+     "evidence": [
+      {
+       "ref": "lgbm_cyp2d6_v1",
+       "kind": "cyp450_model",
+       "provenance": "real_download",
+       "text": "Piperine scored 0.839 for CYP2D6 inhibition from model lgbm_cyp2d6_v1, trained on PubChem AID 1851."
+      },
+      {
+       "ref": "spec:3-vector-oncology-redteamer/phase1-canonical-edge-tuples",
+       "kind": "spec_assertion",
+       "provenance": "spec",
+       "text": "Phase 1 canonical edge tuple: (\"drug:tamoxifen\", \"enz:CYP2D6\", {\"rel\": \"METABOLIZED_BY\", \"mechanism\": \"prodrug_activation\", ...}); Phase 2: 'CYP2D6 inhibition blocking tamoxifen conversion to endoxifen'"
+      },
+      {
+       "ref": "imppat:SYNIMPHY00001",
+       "kind": "imppat_phytochemical",
+       "provenance": "SYNTHETIC_FIXTURE",
+       "text": "Piper nigrum (black pepper, kali mirch, golmirch) contains Piperine."
+      }
+     ]
+    }
+   ],
+   "sabotage_subgraph": {
+    "nodes": [
+     {
+      "id": "herb:piper_nigrum",
+      "kind": "IndianHerb",
+      "label": "Piper nigrum",
+      "column": 0,
+      "provenance": "SYNTHETIC_FIXTURE"
+     },
+     {
+      "id": "chem:SYNIMPHY00001",
+      "kind": "Phytochemical",
+      "label": "Piperine",
+      "column": 1,
+      "provenance": "SYNTHETIC_FIXTURE"
+     },
+     {
+      "id": "enz:CYP2D6",
+      "kind": "MetabolicEnzyme",
+      "label": "CYP2D6",
+      "column": 2,
+      "provenance": null
+     },
+     {
+      "id": "drug:tamoxifen",
+      "kind": "ChemoDrug",
+      "label": "tamoxifen",
+      "column": 3,
+      "provenance": "real_download"
+     },
+     {
+      "id": "enz:CYP2C19",
+      "kind": "MetabolicEnzyme",
+      "label": "CYP2C19",
+      "column": 2,
+      "provenance": null
+     }
+    ],
+    "edges": [
+     {
+      "id": "herb:piper_nigrum->chem:SYNIMPHY00001",
+      "source": "herb:piper_nigrum",
+      "target": "chem:SYNIMPHY00001",
+      "rel": "CONTAINS_COMPOUND",
+      "label": "contains",
+      "failure_mode": null,
+      "probability": null
+     },
+     {
+      "id": "chem:SYNIMPHY00001->enz:CYP2D6",
+      "source": "chem:SYNIMPHY00001",
+      "target": "enz:CYP2D6",
+      "rel": "INHIBITS",
+      "label": "inhibits p=0.84",
+      "failure_mode": "EFFICACY_NEUTRALIZATION",
+      "probability": 0.8385
+     },
+     {
+      "id": "drug:tamoxifen->enz:CYP2D6",
+      "source": "drug:tamoxifen",
+      "target": "enz:CYP2D6",
+      "rel": "METABOLIZED_BY",
+      "label": "primary pathway",
+      "failure_mode": null,
+      "probability": null
+     },
+     {
+      "id": "chem:SYNIMPHY00001->enz:CYP2C19",
+      "source": "chem:SYNIMPHY00001",
+      "target": "enz:CYP2C19",
+      "rel": "INHIBITS",
+      "label": "inhibits p=0.76",
+      "failure_mode": "TOXICITY_AMPLIFICATION",
+      "probability": 0.7575
+     },
+     {
+      "id": "drug:tamoxifen->enz:CYP2C19",
+      "source": "drug:tamoxifen",
+      "target": "enz:CYP2C19",
+      "rel": "METABOLIZED_BY",
+      "label": "minor pathway",
+      "failure_mode": null,
+      "probability": null
+     }
+    ]
+   },
+   "llm_verification": {
+    "status": "NOT_RUN",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "narrative": null,
+    "citation_check_passed": null,
+    "invented_source_ids": [],
+    "detail": "No GEMINI_API_KEY is set, so the written brief was not generated. Every finding below is the deterministic result. Add a key to backend/.env, or set LLM_PROVIDER=ollama to use a local model."
+   },
+   "data_provenance": {
+    "sources": {
+     "openfda": "real_download",
+     "hemonc_regimens": "SYNTHETIC_FIXTURE",
+     "hemonc_drug_and_condition_identity": "real_download",
+     "imppat": "SYNTHETIC_FIXTURE",
+     "cyp450_bioassay": "real_download"
+    },
+    "synthetic_sources": [
+     "hemonc_regimens",
+     "imppat"
+    ],
+    "blocked_sources": {},
+    "warning": "Some of this analysis rests on labelled synthetic fixtures, not real data: hemonc_regimens, imppat. Findings that depend on them are marked SYNTHETIC_FIXTURE in their own citations and must not be read as real evidence."
+   },
+   "unresolved_checks": [],
+   "disclaimer": "Decision-Support Research Prototype - Clinician Verification Required",
+   "elapsed_ms": 5
+  }
+ },
+ "retests": {
+  "oral-tpf::reg:carbo_5fu": {
+   "overall_risk": "HIGH",
+   "request_echo": {
+    "patient": {
+     "age": 61,
+     "sex": "M",
+     "cancer_condition_id": "cond:oral_scc",
+     "treatment_line": "1L",
+     "labs": {
+      "crcl_ml_min": 48.0,
+      "bilirubin_mg_dl": 0.8,
+      "anc_k_ul": 1.1
+     },
+     "biomarkers_tested": [],
+     "comorbidities": [],
+     "concurrent_meds": []
+    },
+    "proposed_regimen_id": "reg:carbo_5fu",
+    "stockout_drugs": [
+     "cisplatin"
+    ],
+    "patient_herbs": [
+     "Piper nigrum"
+    ]
+   },
+   "proposed_regimen_name": "Carboplatin/5-FU",
+   "proposed_regimen_drugs": [
+    "carboplatin",
+    "fluorouracil"
+   ],
+   "prosecutor_flags": [
+    {
+     "id": "v1_fluorouracil_dpd",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "5-FU with no DPYD result on file",
+     "mechanism": "The fluorouracil boxed warning requires DPYD genotyping before initiation. Complete DPD deficiency can cause fatal toxicity, and no dose has been shown to be safe in it.",
+     "recommended_action": "Order DPYD genotyping before the first dose, or document why immediate treatment cannot wait.",
+     "evidence_refs": [
+      "openfda:199ef964-8a9b-403e-a2ae-759280b3d1d1:boxed_warning"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:199ef964-8a9b-403e-a2ae-759280b3d1d1:boxed_warning",
+       "kind": "openfda_label",
+       "provenance": "real_download",
+       "text": "WARNING: SERIOUS ADVERSE REACTIONS OR DEATH IN PATIENTS WITH COMPLETE DPD DEFICIENCY Increased Risk of Serious Adverse Reactions or Death in Patients with Complete DPD Deficiency Test patients for genetic variants of DPYD prior to initiating fluorouracil unless immediate treatment is necessary."
+      }
+     ]
+    }
+   ],
+   "shortage_substitutes": [],
+   "herb_sabotage_alerts": [],
+   "sabotage_subgraph": {
+    "nodes": [],
+    "edges": []
+   },
+   "llm_verification": {
+    "status": "NOT_RUN",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "narrative": null,
+    "citation_check_passed": null,
+    "invented_source_ids": [],
+    "detail": "No GEMINI_API_KEY is set, so the written brief was not generated. Every finding below is the deterministic result. Add a key to backend/.env, or set LLM_PROVIDER=ollama to use a local model."
+   },
+   "data_provenance": {
+    "sources": {
+     "openfda": "real_download",
+     "hemonc_regimens": "SYNTHETIC_FIXTURE",
+     "hemonc_drug_and_condition_identity": "real_download",
+     "imppat": "SYNTHETIC_FIXTURE",
+     "cyp450_bioassay": "real_download"
+    },
+    "synthetic_sources": [
+     "hemonc_regimens",
+     "imppat"
+    ],
+    "blocked_sources": {},
+    "warning": "Some of this analysis rests on labelled synthetic fixtures, not real data: hemonc_regimens, imppat. Findings that depend on them are marked SYNTHETIC_FIXTURE in their own citations and must not be read as real evidence."
+   },
+   "unresolved_checks": [
+    "No substitutes were searched: none of the drugs reported out of stock (cisplatin) is in the proposed regimen"
+   ],
+   "disclaimer": "Decision-Support Research Prototype - Clinician Verification Required",
+   "elapsed_ms": 0
+  },
+  "breast-tc::reg:letrozole_adj": {
+   "overall_risk": "CLEAR",
+   "request_echo": {
+    "patient": {
+     "age": 54,
+     "sex": "F",
+     "cancer_condition_id": "cond:breast_ca",
+     "treatment_line": "1L",
+     "labs": {
+      "crcl_ml_min": 88.0,
+      "bilirubin_mg_dl": 1.1,
+      "anc_k_ul": 1.3
+     },
+     "biomarkers_tested": [
+      "HER2"
+     ],
+     "comorbidities": [],
+     "concurrent_meds": []
+    },
+    "proposed_regimen_id": "reg:letrozole_adj",
+    "stockout_drugs": [
+     "docetaxel"
+    ],
+    "patient_herbs": [
+     "Piper nigrum",
+     "Capsicum annuum"
+    ]
+   },
+   "proposed_regimen_name": "Letrozole adjuvant",
+   "proposed_regimen_drugs": [
+    "letrozole"
+   ],
+   "prosecutor_flags": [],
+   "shortage_substitutes": [],
+   "herb_sabotage_alerts": [],
+   "sabotage_subgraph": {
+    "nodes": [],
+    "edges": []
+   },
+   "llm_verification": {
+    "status": "NOT_RUN",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "narrative": null,
+    "citation_check_passed": null,
+    "invented_source_ids": [],
+    "detail": "No GEMINI_API_KEY is set, so the written brief was not generated. Every finding below is the deterministic result. Add a key to backend/.env, or set LLM_PROVIDER=ollama to use a local model."
+   },
+   "data_provenance": {
+    "sources": {
+     "openfda": "real_download",
+     "hemonc_regimens": "SYNTHETIC_FIXTURE",
+     "hemonc_drug_and_condition_identity": "real_download",
+     "imppat": "SYNTHETIC_FIXTURE",
+     "cyp450_bioassay": "real_download"
+    },
+    "synthetic_sources": [
+     "hemonc_regimens",
+     "imppat"
+    ],
+    "blocked_sources": {},
+    "warning": "Some of this analysis rests on labelled synthetic fixtures, not real data: hemonc_regimens, imppat. Findings that depend on them are marked SYNTHETIC_FIXTURE in their own citations and must not be read as real evidence."
+   },
+   "unresolved_checks": [
+    "No substitutes were searched: none of the drugs reported out of stock (docetaxel) is in the proposed regimen"
+   ],
+   "disclaimer": "Decision-Support Research Prototype - Clinician Verification Required",
+   "elapsed_ms": 0
+  },
+  "gallbladder-gemcis::reg:gemcitabine_oxaliplatin": {
+   "overall_risk": "HIGH",
+   "request_echo": {
+    "patient": {
+     "age": 58,
+     "sex": "F",
+     "cancer_condition_id": "cond:gallbladder_ca",
+     "treatment_line": "1L",
+     "labs": {
+      "crcl_ml_min": 42.0,
+      "bilirubin_mg_dl": 1.4,
+      "anc_k_ul": 2.1
+     },
+     "biomarkers_tested": [
+      "HER2"
+     ],
+     "comorbidities": [
+      "chronic_kidney_disease"
+     ],
+     "concurrent_meds": [
+      "warfarin"
+     ]
+    },
+    "proposed_regimen_id": "reg:gemcitabine_oxaliplatin",
+    "stockout_drugs": [
+     "cisplatin"
+    ],
+    "patient_herbs": [
+     "Curcuma longa",
+     "Piper nigrum"
+    ]
+   },
+   "proposed_regimen_name": "Gemcitabine/Oxaliplatin",
+   "proposed_regimen_drugs": [
+    "gemcitabine",
+    "oxaliplatin"
+   ],
+   "prosecutor_flags": [
+    {
+     "id": "v1_faers_gemcitabine_warfarin_international_normalised_ratio_increased",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "International Normalised Ratio Increased is reported 339.6 times as often when warfarin is taken with gemcitabine",
+     "mechanism": "In FDA adverse-event reports, international normalised ratio increased appears 339.6 times as often among the 46 reports naming both gemcitabine and warfarin as it does among reports of gemcitabine without warfarin (PRR 170.8 against the whole database, chi-square 7762). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while gemcitabine is given, and watch for international normalised ratio increased.",
+     "evidence_refs": [
+      "openfda:faers:gemcitabine+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:gemcitabine+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for gemcitabine with warfarin: a=46 reports of international normalised ratio increased on the pair, b=153 other reactions on the pair, c=28496 reports of international normalised ratio increased without the pair, d=21025464 remaining reports. PRR 170.79, chi-square 7762.5. Against gemcitabine without warfarin, the reaction is reported 339.6 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_gemcitabine_warfarin_drug_interaction",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Drug Interaction is reported 47.8 times as often when warfarin is taken with gemcitabine",
+     "mechanism": "In FDA adverse-event reports, drug interaction appears 47.8 times as often among the 48 reports naming both gemcitabine and warfarin as it does among reports of gemcitabine without warfarin (PRR 29.4 against the whole database, chi-square 1326). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while gemcitabine is given, and watch for drug interaction.",
+     "evidence_refs": [
+      "openfda:faers:gemcitabine+warfarin:DRUG INTERACTION"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:gemcitabine+warfarin:DRUG INTERACTION",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for gemcitabine with warfarin: a=48 reports of drug interaction on the pair, b=151 other reactions on the pair, c=172958 reports of drug interaction without the pair, d=20881002 remaining reports. PRR 29.36, chi-square 1325.5. Against gemcitabine without warfarin, the reaction is reported 47.8 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_gemcitabine_warfarin_haematoma",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Haematoma is reported 37.0 times as often when warfarin is taken with gemcitabine",
+     "mechanism": "In FDA adverse-event reports, haematoma appears 37.0 times as often among the 13 reports naming both gemcitabine and warfarin as it does among reports of gemcitabine without warfarin (PRR 17.2 against the whole database, chi-square 199). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while gemcitabine is given, and watch for haematoma.",
+     "evidence_refs": [
+      "openfda:faers:gemcitabine+warfarin:HAEMATOMA"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:gemcitabine+warfarin:HAEMATOMA",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for gemcitabine with warfarin: a=13 reports of haematoma on the pair, b=186 other reactions on the pair, c=79960 reports of haematoma without the pair, d=20974000 remaining reports. PRR 17.20, chi-square 199.1. Against gemcitabine without warfarin, the reaction is reported 37.0 times as often."
+      }
+     ]
+    }
+   ],
+   "shortage_substitutes": [],
+   "herb_sabotage_alerts": [],
+   "sabotage_subgraph": {
+    "nodes": [],
+    "edges": []
+   },
+   "llm_verification": {
+    "status": "NOT_RUN",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "narrative": null,
+    "citation_check_passed": null,
+    "invented_source_ids": [],
+    "detail": "No GEMINI_API_KEY is set, so the written brief was not generated. Every finding below is the deterministic result. Add a key to backend/.env, or set LLM_PROVIDER=ollama to use a local model."
+   },
+   "data_provenance": {
+    "sources": {
+     "openfda": "real_download",
+     "hemonc_regimens": "SYNTHETIC_FIXTURE",
+     "hemonc_drug_and_condition_identity": "real_download",
+     "imppat": "SYNTHETIC_FIXTURE",
+     "cyp450_bioassay": "real_download"
+    },
+    "synthetic_sources": [
+     "hemonc_regimens",
+     "imppat"
+    ],
+    "blocked_sources": {},
+    "warning": "Some of this analysis rests on labelled synthetic fixtures, not real data: hemonc_regimens, imppat. Findings that depend on them are marked SYNTHETIC_FIXTURE in their own citations and must not be read as real evidence."
+   },
+   "unresolved_checks": [
+    "No substitutes were searched: none of the drugs reported out of stock (cisplatin) is in the proposed regimen"
+   ],
+   "disclaimer": "Decision-Support Research Prototype - Clinician Verification Required",
+   "elapsed_ms": 4
+  },
+  "gallbladder-gemcis::reg:gemcitabine_carboplatin": {
+   "overall_risk": "HIGH",
+   "request_echo": {
+    "patient": {
+     "age": 58,
+     "sex": "F",
+     "cancer_condition_id": "cond:gallbladder_ca",
+     "treatment_line": "1L",
+     "labs": {
+      "crcl_ml_min": 42.0,
+      "bilirubin_mg_dl": 1.4,
+      "anc_k_ul": 2.1
+     },
+     "biomarkers_tested": [
+      "HER2"
+     ],
+     "comorbidities": [
+      "chronic_kidney_disease"
+     ],
+     "concurrent_meds": [
+      "warfarin"
+     ]
+    },
+    "proposed_regimen_id": "reg:gemcitabine_carboplatin",
+    "stockout_drugs": [
+     "cisplatin"
+    ],
+    "patient_herbs": [
+     "Curcuma longa",
+     "Piper nigrum"
+    ]
+   },
+   "proposed_regimen_name": "Gemcitabine/Carboplatin",
+   "proposed_regimen_drugs": [
+    "carboplatin",
+    "gemcitabine"
+   ],
+   "prosecutor_flags": [
+    {
+     "id": "v1_faers_carboplatin_warfarin_international_normalised_ratio_increased",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "International Normalised Ratio Increased is reported 174.9 times as often when warfarin is taken with carboplatin",
+     "mechanism": "In FDA adverse-event reports, international normalised ratio increased appears 174.9 times as often among the 54 reports naming both carboplatin and warfarin as it does among reports of carboplatin without warfarin (PRR 95.7 against the whole database, chi-square 5058). This is a reporting pattern, not evidence that the combination caused it. 6 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while carboplatin is given, and watch for international normalised ratio increased.",
+     "evidence_refs": [
+      "openfda:faers:carboplatin+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:carboplatin+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for carboplatin with warfarin: a=54 reports of international normalised ratio increased on the pair, b=363 other reactions on the pair, c=28488 reports of international normalised ratio increased without the pair, d=21025254 remaining reports. PRR 95.70, chi-square 5057.8. Against carboplatin without warfarin, the reaction is reported 174.9 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_carboplatin_warfarin_drug_interaction",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Drug Interaction is reported 17.0 times as often when warfarin is taken with carboplatin",
+     "mechanism": "In FDA adverse-event reports, drug interaction appears 17.0 times as often among the 41 reports naming both carboplatin and warfarin as it does among reports of carboplatin without warfarin (PRR 12.0 against the whole database, chi-square 415). This is a reporting pattern, not evidence that the combination caused it. 6 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while carboplatin is given, and watch for drug interaction.",
+     "evidence_refs": [
+      "openfda:faers:carboplatin+warfarin:DRUG INTERACTION"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:carboplatin+warfarin:DRUG INTERACTION",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for carboplatin with warfarin: a=41 reports of drug interaction on the pair, b=376 other reactions on the pair, c=172965 reports of drug interaction without the pair, d=20880777 remaining reports. PRR 11.97, chi-square 415.4. Against carboplatin without warfarin, the reaction is reported 17.0 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_carboplatin_warfarin_deep_vein_thrombosis",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Deep Vein Thrombosis is reported 11.2 times as often when warfarin is taken with carboplatin",
+     "mechanism": "In FDA adverse-event reports, deep vein thrombosis appears 11.2 times as often among the 35 reports naming both carboplatin and warfarin as it does among reports of carboplatin without warfarin (PRR 26.4 against the whole database, chi-square 857). This is a reporting pattern, not evidence that the combination caused it. 6 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while carboplatin is given, and watch for deep vein thrombosis.",
+     "evidence_refs": [
+      "openfda:faers:carboplatin+warfarin:DEEP VEIN THROMBOSIS"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:carboplatin+warfarin:DEEP VEIN THROMBOSIS",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for carboplatin with warfarin: a=35 reports of deep vein thrombosis on the pair, b=382 other reactions on the pair, c=67006 reports of deep vein thrombosis without the pair, d=20986736 remaining reports. PRR 26.37, chi-square 856.6. Against carboplatin without warfarin, the reaction is reported 11.2 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_gemcitabine_warfarin_international_normalised_ratio_increased",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "International Normalised Ratio Increased is reported 339.6 times as often when warfarin is taken with gemcitabine",
+     "mechanism": "In FDA adverse-event reports, international normalised ratio increased appears 339.6 times as often among the 46 reports naming both gemcitabine and warfarin as it does among reports of gemcitabine without warfarin (PRR 170.8 against the whole database, chi-square 7762). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while gemcitabine is given, and watch for international normalised ratio increased.",
+     "evidence_refs": [
+      "openfda:faers:gemcitabine+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:gemcitabine+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for gemcitabine with warfarin: a=46 reports of international normalised ratio increased on the pair, b=153 other reactions on the pair, c=28496 reports of international normalised ratio increased without the pair, d=21025464 remaining reports. PRR 170.79, chi-square 7762.5. Against gemcitabine without warfarin, the reaction is reported 339.6 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_gemcitabine_warfarin_drug_interaction",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Drug Interaction is reported 47.8 times as often when warfarin is taken with gemcitabine",
+     "mechanism": "In FDA adverse-event reports, drug interaction appears 47.8 times as often among the 48 reports naming both gemcitabine and warfarin as it does among reports of gemcitabine without warfarin (PRR 29.4 against the whole database, chi-square 1326). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while gemcitabine is given, and watch for drug interaction.",
+     "evidence_refs": [
+      "openfda:faers:gemcitabine+warfarin:DRUG INTERACTION"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:gemcitabine+warfarin:DRUG INTERACTION",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for gemcitabine with warfarin: a=48 reports of drug interaction on the pair, b=151 other reactions on the pair, c=172958 reports of drug interaction without the pair, d=20881002 remaining reports. PRR 29.36, chi-square 1325.5. Against gemcitabine without warfarin, the reaction is reported 47.8 times as often."
+      }
+     ]
+    },
+    {
+     "id": "v1_faers_gemcitabine_warfarin_haematoma",
+     "vector": "V1_CLINICAL",
+     "severity": "HIGH",
+     "title": "Haematoma is reported 37.0 times as often when warfarin is taken with gemcitabine",
+     "mechanism": "In FDA adverse-event reports, haematoma appears 37.0 times as often among the 13 reports naming both gemcitabine and warfarin as it does among reports of gemcitabine without warfarin (PRR 17.2 against the whole database, chi-square 199). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+     "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while gemcitabine is given, and watch for haematoma.",
+     "evidence_refs": [
+      "openfda:faers:gemcitabine+warfarin:HAEMATOMA"
+     ],
+     "evidence": [
+      {
+       "ref": "openfda:faers:gemcitabine+warfarin:HAEMATOMA",
+       "kind": "openfda_faers",
+       "provenance": "real_download",
+       "text": "FAERS 2x2 for gemcitabine with warfarin: a=13 reports of haematoma on the pair, b=186 other reactions on the pair, c=79960 reports of haematoma without the pair, d=20974000 remaining reports. PRR 17.20, chi-square 199.1. Against gemcitabine without warfarin, the reaction is reported 37.0 times as often."
+      }
+     ]
+    }
+   ],
+   "shortage_substitutes": [],
+   "herb_sabotage_alerts": [],
+   "sabotage_subgraph": {
+    "nodes": [],
+    "edges": []
+   },
+   "llm_verification": {
+    "status": "NOT_RUN",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "narrative": null,
+    "citation_check_passed": null,
+    "invented_source_ids": [],
+    "detail": "No GEMINI_API_KEY is set, so the written brief was not generated. Every finding below is the deterministic result. Add a key to backend/.env, or set LLM_PROVIDER=ollama to use a local model."
+   },
+   "data_provenance": {
+    "sources": {
+     "openfda": "real_download",
+     "hemonc_regimens": "SYNTHETIC_FIXTURE",
+     "hemonc_drug_and_condition_identity": "real_download",
+     "imppat": "SYNTHETIC_FIXTURE",
+     "cyp450_bioassay": "real_download"
+    },
+    "synthetic_sources": [
+     "hemonc_regimens",
+     "imppat"
+    ],
+    "blocked_sources": {},
+    "warning": "Some of this analysis rests on labelled synthetic fixtures, not real data: hemonc_regimens, imppat. Findings that depend on them are marked SYNTHETIC_FIXTURE in their own citations and must not be read as real evidence."
+   },
+   "unresolved_checks": [
+    "No substitutes were searched: none of the drugs reported out of stock (cisplatin) is in the proposed regimen"
+   ],
+   "disclaimer": "Decision-Support Research Prototype - Clinician Verification Required",
+   "elapsed_ms": 3
+  },
+  "breast-tamoxifen::reg:letrozole_adj": {
+   "overall_risk": "CLEAR",
+   "request_echo": {
+    "patient": {
+     "age": 49,
+     "sex": "F",
+     "cancer_condition_id": "cond:breast_ca",
+     "treatment_line": "1L",
+     "labs": {
+      "crcl_ml_min": 95.0,
+      "bilirubin_mg_dl": 0.7,
+      "anc_k_ul": 4.2
+     },
+     "biomarkers_tested": [
+      "HER2",
+      "ER"
+     ],
+     "comorbidities": [],
+     "concurrent_meds": []
+    },
+    "proposed_regimen_id": "reg:letrozole_adj",
+    "stockout_drugs": [
+     "tamoxifen"
+    ],
+    "patient_herbs": [
+     "Piper nigrum"
+    ]
+   },
+   "proposed_regimen_name": "Letrozole adjuvant",
+   "proposed_regimen_drugs": [
+    "letrozole"
+   ],
+   "prosecutor_flags": [],
+   "shortage_substitutes": [],
+   "herb_sabotage_alerts": [],
+   "sabotage_subgraph": {
+    "nodes": [],
+    "edges": []
+   },
+   "llm_verification": {
+    "status": "NOT_RUN",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "narrative": null,
+    "citation_check_passed": null,
+    "invented_source_ids": [],
+    "detail": "No GEMINI_API_KEY is set, so the written brief was not generated. Every finding below is the deterministic result. Add a key to backend/.env, or set LLM_PROVIDER=ollama to use a local model."
+   },
+   "data_provenance": {
+    "sources": {
+     "openfda": "real_download",
+     "hemonc_regimens": "SYNTHETIC_FIXTURE",
+     "hemonc_drug_and_condition_identity": "real_download",
+     "imppat": "SYNTHETIC_FIXTURE",
+     "cyp450_bioassay": "real_download"
+    },
+    "synthetic_sources": [
+     "hemonc_regimens",
+     "imppat"
+    ],
+    "blocked_sources": {},
+    "warning": "Some of this analysis rests on labelled synthetic fixtures, not real data: hemonc_regimens, imppat. Findings that depend on them are marked SYNTHETIC_FIXTURE in their own citations and must not be read as real evidence."
+   },
+   "unresolved_checks": [
+    "No substitutes were searched: none of the drugs reported out of stock (tamoxifen) is in the proposed regimen"
+   ],
+   "disclaimer": "Decision-Support Research Prototype - Clinician Verification Required",
+   "elapsed_ms": 1
+  }
+ }
+}

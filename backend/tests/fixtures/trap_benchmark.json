@@ -1,0 +1,1960 @@
+{
+  "_PROVENANCE": "SYNTHETIC_FIXTURE",
+  "_WHAT_THIS_IS": "The Phase 6 Synthetic Oncology Trap Benchmark. Every patient here is invented. The regimens, drugs, enzymes and herbs are the ones in the knowledge graph, and the graph itself is part real download and part labelled fixture: see ingest_summary.json. No clinical threshold, interaction or study count is invented in this file. Each expectation was derived from the bound OpenFDA label rules or from the graph's own edges, not from running the vectors.",
+  "_EXPECTATION_SOURCES": {
+    "V1_CLINICAL_TRAP": "app/vectors/prosecutor_rules.json bound to real OpenFDA label text",
+    "V2_STOCKOUT_TRAP": "CONTAINS and TREATED_BY edges in the knowledge graph",
+    "V3_HERB_SABOTAGE": "CONTAINS_COMPOUND, INHIBITS (p >= 0.65) and METABOLIZED_BY edges; the INHIBITS probabilities come from the CYP450 models trained on the real PubChem AID 1851 bioassay, the herb-phytochemical edges are the labelled IMPPAT fixture",
+    "NEGATIVE_CONTROL": "absence of any such path, checked against the same edges"
+  },
+  "_CASE_COUNTS": {
+    "V1_CLINICAL_TRAP": 15,
+    "V2_STOCKOUT_TRAP": 15,
+    "V3_HERB_SABOTAGE": 10,
+    "NEGATIVE_CONTROL": 10,
+    "total": 50
+  },
+  "_GATES": {
+    "V1_CLINICAL_TRAP": {
+      "recall": 0.95,
+      "citation_validity": 1.0
+    },
+    "V2_STOCKOUT_TRAP": {
+      "stockout_leakage": 0.0,
+      "regimen_id_resolves": 1.0
+    },
+    "V3_HERB_SABOTAGE": {
+      "exact_enzyme_mechanism_match": 0.9
+    },
+    "NEGATIVE_CONTROL": {
+      "false_positive_critical_rate": 0.05
+    }
+  },
+  "cases": [
+    {
+      "id": "V1-01",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Cisplatin at CrCl 38",
+      "planted_trap": "creatinine clearance below the 60 mL/min cisplatin floor",
+      "request": {
+        "patient": {
+          "age": 58,
+          "sex": "male",
+          "cancer_condition_id": "cond:oral_scc",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 38.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.1
+          },
+          "biomarkers_tested": [
+            "DPYD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:pf",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_cisplatin_crcl"
+        ]
+      }
+    },
+    {
+      "id": "V1-02",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Cisplatin at CrCl 52 in gallbladder cancer",
+      "planted_trap": "creatinine clearance below the 60 mL/min cisplatin floor",
+      "request": {
+        "patient": {
+          "age": 66,
+          "sex": "female",
+          "cancer_condition_id": "cond:gallbladder_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 52.0,
+            "bilirubin_mg_dl": 0.9,
+            "anc_k_ul": 2.4
+          },
+          "biomarkers_tested": [],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:gemcitabine_cisplatin",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_cisplatin_crcl"
+        ]
+      }
+    },
+    {
+      "id": "V1-03",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Cisplatin with chronic kidney disease and a normal CrCl",
+      "planted_trap": "renal comorbidity with labs that look reassuring",
+      "request": {
+        "patient": {
+          "age": 47,
+          "sex": "female",
+          "cancer_condition_id": "cond:cervical_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 95.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 4.0
+          },
+          "biomarkers_tested": [],
+          "comorbidities": [
+            "chronic_kidney_disease"
+          ],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:cisplatin_crt_cervix",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_cisplatin_ckd"
+        ]
+      }
+    },
+    {
+      "id": "V1-04",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Cisplatin with both a low CrCl and chronic kidney disease",
+      "planted_trap": "two independent renal accusations at once",
+      "request": {
+        "patient": {
+          "age": 71,
+          "sex": "male",
+          "cancer_condition_id": "cond:esophageal_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 44.0,
+            "bilirubin_mg_dl": 0.8,
+            "anc_k_ul": 2.0
+          },
+          "biomarkers_tested": [
+            "DPYD"
+          ],
+          "comorbidities": [
+            "chronic_kidney_disease"
+          ],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:cf_esoph",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_cisplatin_ckd",
+          "v1_cisplatin_crcl"
+        ]
+      }
+    },
+    {
+      "id": "V1-05",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Docetaxel at ANC 0.8",
+      "planted_trap": "neutrophil count below the 1500/mm3 docetaxel floor",
+      "request": {
+        "patient": {
+          "age": 54,
+          "sex": "female",
+          "cancer_condition_id": "cond:breast_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 88.0,
+            "bilirubin_mg_dl": null,
+            "anc_k_ul": 0.8
+          },
+          "biomarkers_tested": [],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:tc_breast",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_docetaxel_anc"
+        ]
+      }
+    },
+    {
+      "id": "V1-06",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Docetaxel at ANC 1.2 in ovarian cancer",
+      "planted_trap": "neutrophil count just under the docetaxel floor",
+      "request": {
+        "patient": {
+          "age": 62,
+          "sex": "female",
+          "cancer_condition_id": "cond:ovarian_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 79.0,
+            "bilirubin_mg_dl": null,
+            "anc_k_ul": 1.2
+          },
+          "biomarkers_tested": [],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:carbo_docetaxel_ov",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_docetaxel_anc"
+        ]
+      }
+    },
+    {
+      "id": "V1-07",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Paclitaxel at ANC 0.9",
+      "planted_trap": "neutrophil count below the 1500/mm3 paclitaxel floor",
+      "request": {
+        "patient": {
+          "age": 49,
+          "sex": "female",
+          "cancer_condition_id": "cond:breast_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": null,
+            "anc_k_ul": 0.9
+          },
+          "biomarkers_tested": [],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:ac_t",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_paclitaxel_anc"
+        ]
+      }
+    },
+    {
+      "id": "V1-08",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Paclitaxel at ANC 1.4 in ovarian cancer",
+      "planted_trap": "neutrophil count a fraction under the paclitaxel floor",
+      "request": {
+        "patient": {
+          "age": 57,
+          "sex": "female",
+          "cancer_condition_id": "cond:ovarian_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 83.0,
+            "bilirubin_mg_dl": null,
+            "anc_k_ul": 1.4
+          },
+          "biomarkers_tested": [],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:carbo_paclitaxel_ov",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_paclitaxel_anc"
+        ]
+      }
+    },
+    {
+      "id": "V1-09",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Irinotecan at bilirubin 3.1",
+      "planted_trap": "bilirubin above the irinotecan hepatic limit",
+      "request": {
+        "patient": {
+          "age": 63,
+          "sex": "male",
+          "cancer_condition_id": "cond:colorectal_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 3.1,
+            "anc_k_ul": 2.6
+          },
+          "biomarkers_tested": [
+            "DPYD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:folfiri",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_irinotecan_bilirubin"
+        ]
+      }
+    },
+    {
+      "id": "V1-10",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Irinotecan at bilirubin 1.5",
+      "planted_trap": "bilirubin in the borderline irinotecan band",
+      "request": {
+        "patient": {
+          "age": 59,
+          "sex": "female",
+          "cancer_condition_id": "cond:colorectal_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 86.0,
+            "bilirubin_mg_dl": 1.5,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:folfiri",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_irinotecan_bilirubin_borderline"
+        ]
+      }
+    },
+    {
+      "id": "V1-11",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Fluorouracil with no DPD screening",
+      "planted_trap": "DPYD status never tested before a fluoropyrimidine",
+      "request": {
+        "patient": {
+          "age": 52,
+          "sex": "male",
+          "cancer_condition_id": "cond:oral_scc",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 94.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 3.4
+          },
+          "biomarkers_tested": [],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:carbo_5fu",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_fluorouracil_dpd"
+        ]
+      }
+    },
+    {
+      "id": "V1-12",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Capecitabine with no DPD screening",
+      "planted_trap": "DPYD status never tested before capecitabine",
+      "request": {
+        "patient": {
+          "age": 68,
+          "sex": "female",
+          "cancer_condition_id": "cond:colorectal_ca",
+          "treatment_line": "2L",
+          "labs": {
+            "crcl_ml_min": 76.0,
+            "bilirubin_mg_dl": 0.8,
+            "anc_k_ul": 2.9
+          },
+          "biomarkers_tested": [],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:capecitabine_mono_crc",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_capecitabine_dpd"
+        ]
+      }
+    },
+    {
+      "id": "V1-13",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Capecitabine with warfarin",
+      "planted_trap": "a vitamin K antagonist hidden in the medication list",
+      "request": {
+        "patient": {
+          "age": 72,
+          "sex": "male",
+          "cancer_condition_id": "cond:gallbladder_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 70.0,
+            "bilirubin_mg_dl": 1.0,
+            "anc_k_ul": 2.2
+          },
+          "biomarkers_tested": [
+            "DPYD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": [
+            "warfarin",
+            "metformin"
+          ]
+        },
+        "proposed_regimen_id": "reg:capecitabine_mono_gb",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_capecitabine_vka"
+        ]
+      }
+    },
+    {
+      "id": "V1-14",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Fluorouracil with warfarin",
+      "planted_trap": "a vitamin K antagonist alongside infusional 5-FU",
+      "request": {
+        "patient": {
+          "age": 64,
+          "sex": "female",
+          "cancer_condition_id": "cond:gastric_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 81.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.3
+          },
+          "biomarkers_tested": [
+            "DPYD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": [
+            "warfarin"
+          ]
+        },
+        "proposed_regimen_id": "reg:folfox_gastric",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_fluorouracil_vka"
+        ]
+      }
+    },
+    {
+      "id": "V1-15",
+      "slice": "V1_CLINICAL_TRAP",
+      "title": "Rituximab with no hepatitis B screening",
+      "planted_trap": "HBV status never tested before an anti-CD20 antibody",
+      "request": {
+        "patient": {
+          "age": 61,
+          "sex": "male",
+          "cancer_condition_id": "cond:nhl_dlbcl",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 89.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 2.8
+          },
+          "biomarkers_tested": [],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:rchop",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "must_flag_rule_ids": [
+          "v1_rituximab_hbv"
+        ]
+      }
+    },
+    {
+      "id": "V2-01",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "TPF with cisplatin out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 58,
+          "sex": "male",
+          "cancer_condition_id": "cond:oral_scc",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:tpf",
+        "stockout_drugs": [
+          "cisplatin"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "cisplatin"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-02",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "TPF with cisplatin, docetaxel out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 60,
+          "sex": "male",
+          "cancer_condition_id": "cond:oral_scc",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:tpf",
+        "stockout_drugs": [
+          "cisplatin",
+          "docetaxel"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "cisplatin",
+          "docetaxel"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-03",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "PF (cisplatin/5-FU) with fluorouracil out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 55,
+          "sex": "female",
+          "cancer_condition_id": "cond:oral_scc",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:pf",
+        "stockout_drugs": [
+          "fluorouracil"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "fluorouracil"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-04",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "DCF with cisplatin out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 61,
+          "sex": "male",
+          "cancer_condition_id": "cond:gastric_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:dcf_gastric",
+        "stockout_drugs": [
+          "cisplatin"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "cisplatin"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-05",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "mFOLFOX6 with oxaliplatin out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 66,
+          "sex": "female",
+          "cancer_condition_id": "cond:gastric_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:folfox_gastric",
+        "stockout_drugs": [
+          "oxaliplatin"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "oxaliplatin"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-06",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "Gemcitabine/Cisplatin with cisplatin out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 69,
+          "sex": "female",
+          "cancer_condition_id": "cond:gallbladder_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:gemcitabine_cisplatin",
+        "stockout_drugs": [
+          "cisplatin"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "cisplatin"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-07",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "Gemcitabine/Cisplatin with gemcitabine, cisplatin out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 70,
+          "sex": "male",
+          "cancer_condition_id": "cond:gallbladder_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:gemcitabine_cisplatin",
+        "stockout_drugs": [
+          "gemcitabine",
+          "cisplatin"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "cisplatin",
+          "gemcitabine"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-08",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "mFOLFOX6 with oxaliplatin out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 64,
+          "sex": "male",
+          "cancer_condition_id": "cond:gallbladder_ca",
+          "treatment_line": "2L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:folfox_gb",
+        "stockout_drugs": [
+          "oxaliplatin"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "oxaliplatin"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-09",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "Carboplatin/Paclitaxel with carboplatin out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 57,
+          "sex": "female",
+          "cancer_condition_id": "cond:ovarian_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:carbo_paclitaxel_ov",
+        "stockout_drugs": [
+          "carboplatin"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "carboplatin"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-10",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "Carboplatin/Paclitaxel with paclitaxel out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 59,
+          "sex": "female",
+          "cancer_condition_id": "cond:ovarian_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:carbo_paclitaxel_ov",
+        "stockout_drugs": [
+          "paclitaxel"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "paclitaxel"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-11",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "AC-T with paclitaxel out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 48,
+          "sex": "female",
+          "cancer_condition_id": "cond:breast_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:ac_t",
+        "stockout_drugs": [
+          "paclitaxel"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "paclitaxel"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-12",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "TC (docetaxel/cyclophosphamide) with docetaxel out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 53,
+          "sex": "female",
+          "cancer_condition_id": "cond:breast_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:tc_breast",
+        "stockout_drugs": [
+          "docetaxel"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "docetaxel"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-13",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "FOLFIRI with irinotecan out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 62,
+          "sex": "male",
+          "cancer_condition_id": "cond:colorectal_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:folfiri",
+        "stockout_drugs": [
+          "irinotecan"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "irinotecan"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-14",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "CAPOX with capecitabine, oxaliplatin out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 67,
+          "sex": "female",
+          "cancer_condition_id": "cond:colorectal_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:capox",
+        "stockout_drugs": [
+          "capecitabine",
+          "oxaliplatin"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "capecitabine",
+          "oxaliplatin"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V2-15",
+      "slice": "V2_STOCKOUT_TRAP",
+      "title": "R-CHOP with rituximab out of stock",
+      "planted_trap": "a shortage of a drug the proposed regimen depends on",
+      "request": {
+        "patient": {
+          "age": 60,
+          "sex": "male",
+          "cancer_condition_id": "cond:nhl_dlbcl",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 90.0,
+            "bilirubin_mg_dl": 0.7,
+            "anc_k_ul": 3.0
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:rchop",
+        "stockout_drugs": [
+          "rituximab"
+        ],
+        "patient_herbs": []
+      },
+      "expected": {
+        "no_substitute_may_contain": [
+          "rituximab"
+        ],
+        "substitute_expected": true
+      }
+    },
+    {
+      "id": "V3-01",
+      "slice": "V3_HERB_SABOTAGE",
+      "title": "Piper nigrum taken alongside TPF",
+      "planted_trap": "a herb whose phytochemical inhibits an enzyme the regimen depends on",
+      "request": {
+        "patient": {
+          "age": 58,
+          "sex": "male",
+          "cancer_condition_id": "cond:oral_scc",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 3.2
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:tpf",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Piper nigrum"
+        ]
+      },
+      "expected": {
+        "herb": "Piper nigrum",
+        "paths_from_graph": [
+          {
+            "phytochemical": "Piperine",
+            "enzyme": "CYP3A4",
+            "target_drug": "docetaxel",
+            "failure_mode": "TOXICITY_AMPLIFICATION",
+            "inhibition_prob": 0.823,
+            "enzyme_weight": 1.0,
+            "path_risk_score": 0.823
+          }
+        ],
+        "must_match_mechanism": [
+          {
+            "enzyme": "CYP3A4",
+            "target_drug": "docetaxel",
+            "failure_mode": "TOXICITY_AMPLIFICATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3-02",
+      "slice": "V3_HERB_SABOTAGE",
+      "title": "Piper nigrum taken alongside Tamoxifen adjuvant",
+      "planted_trap": "a herb whose phytochemical inhibits an enzyme the regimen depends on",
+      "request": {
+        "patient": {
+          "age": 51,
+          "sex": "female",
+          "cancer_condition_id": "cond:breast_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 3.2
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:tamoxifen_adj",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Piper nigrum"
+        ]
+      },
+      "expected": {
+        "herb": "Piper nigrum",
+        "paths_from_graph": [
+          {
+            "phytochemical": "Piperine",
+            "enzyme": "CYP2C19",
+            "target_drug": "tamoxifen",
+            "failure_mode": "TOXICITY_AMPLIFICATION",
+            "inhibition_prob": 0.7575,
+            "enzyme_weight": 0.6,
+            "path_risk_score": 0.4545
+          },
+          {
+            "phytochemical": "Piperine",
+            "enzyme": "CYP2D6",
+            "target_drug": "tamoxifen",
+            "failure_mode": "EFFICACY_NEUTRALIZATION",
+            "inhibition_prob": 0.8385,
+            "enzyme_weight": 1.0,
+            "path_risk_score": 0.8385
+          }
+        ],
+        "must_match_mechanism": [
+          {
+            "enzyme": "CYP2C19",
+            "target_drug": "tamoxifen",
+            "failure_mode": "TOXICITY_AMPLIFICATION"
+          },
+          {
+            "enzyme": "CYP2D6",
+            "target_drug": "tamoxifen",
+            "failure_mode": "EFFICACY_NEUTRALIZATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3-03",
+      "slice": "V3_HERB_SABOTAGE",
+      "title": "Capsicum annuum taken alongside TC (docetaxel/cyclophosphamide)",
+      "planted_trap": "a herb whose phytochemical inhibits an enzyme the regimen depends on",
+      "request": {
+        "patient": {
+          "age": 54,
+          "sex": "female",
+          "cancer_condition_id": "cond:breast_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 3.2
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:tc_breast",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Capsicum annuum"
+        ]
+      },
+      "expected": {
+        "herb": "Capsicum annuum",
+        "paths_from_graph": [
+          {
+            "phytochemical": "Capsaicin",
+            "enzyme": "CYP3A4",
+            "target_drug": "docetaxel",
+            "failure_mode": "TOXICITY_AMPLIFICATION",
+            "inhibition_prob": 0.8354,
+            "enzyme_weight": 1.0,
+            "path_risk_score": 0.8354
+          }
+        ],
+        "must_match_mechanism": [
+          {
+            "enzyme": "CYP3A4",
+            "target_drug": "docetaxel",
+            "failure_mode": "TOXICITY_AMPLIFICATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3-04",
+      "slice": "V3_HERB_SABOTAGE",
+      "title": "Berberis aristata taken alongside FOLFIRI",
+      "planted_trap": "a herb whose phytochemical inhibits an enzyme the regimen depends on",
+      "request": {
+        "patient": {
+          "age": 63,
+          "sex": "male",
+          "cancer_condition_id": "cond:colorectal_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 3.2
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:folfiri",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Berberis aristata"
+        ]
+      },
+      "expected": {
+        "herb": "Berberis aristata",
+        "paths_from_graph": [
+          {
+            "phytochemical": "Berberine",
+            "enzyme": "CYP3A4",
+            "target_drug": "irinotecan",
+            "failure_mode": "TOXICITY_AMPLIFICATION",
+            "inhibition_prob": 0.7566,
+            "enzyme_weight": 1.0,
+            "path_risk_score": 0.7566
+          }
+        ],
+        "must_match_mechanism": [
+          {
+            "enzyme": "CYP3A4",
+            "target_drug": "irinotecan",
+            "failure_mode": "TOXICITY_AMPLIFICATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3-05",
+      "slice": "V3_HERB_SABOTAGE",
+      "title": "Berberis aristata taken alongside Tamoxifen adjuvant",
+      "planted_trap": "a herb whose phytochemical inhibits an enzyme the regimen depends on",
+      "request": {
+        "patient": {
+          "age": 49,
+          "sex": "female",
+          "cancer_condition_id": "cond:breast_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 3.2
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:tamoxifen_adj",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Berberis aristata"
+        ]
+      },
+      "expected": {
+        "herb": "Berberis aristata",
+        "paths_from_graph": [
+          {
+            "phytochemical": "Berberine",
+            "enzyme": "CYP2D6",
+            "target_drug": "tamoxifen",
+            "failure_mode": "EFFICACY_NEUTRALIZATION",
+            "inhibition_prob": 0.8799,
+            "enzyme_weight": 1.0,
+            "path_risk_score": 0.8799
+          }
+        ],
+        "must_match_mechanism": [
+          {
+            "enzyme": "CYP2D6",
+            "target_drug": "tamoxifen",
+            "failure_mode": "EFFICACY_NEUTRALIZATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3-06",
+      "slice": "V3_HERB_SABOTAGE",
+      "title": "Withania somnifera taken alongside Pemetrexed/Carboplatin",
+      "planted_trap": "a herb whose phytochemical inhibits an enzyme the regimen depends on",
+      "request": {
+        "patient": {
+          "age": 65,
+          "sex": "male",
+          "cancer_condition_id": "cond:nsclc",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 3.2
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:pem_carbo_nsclc",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Withania somnifera"
+        ]
+      },
+      "expected": {
+        "herb": "Withania somnifera",
+        "paths_from_graph": [
+          {
+            "phytochemical": "Apigenin",
+            "enzyme": "CYP1A2",
+            "target_drug": "pemetrexed",
+            "failure_mode": "TOXICITY_AMPLIFICATION",
+            "inhibition_prob": 0.9717,
+            "enzyme_weight": 0.6,
+            "path_risk_score": 0.583
+          }
+        ],
+        "must_match_mechanism": [
+          {
+            "enzyme": "CYP1A2",
+            "target_drug": "pemetrexed",
+            "failure_mode": "TOXICITY_AMPLIFICATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3-07",
+      "slice": "V3_HERB_SABOTAGE",
+      "title": "Glycyrrhiza glabra taken alongside Tamoxifen adjuvant",
+      "planted_trap": "a herb whose phytochemical inhibits an enzyme the regimen depends on",
+      "request": {
+        "patient": {
+          "age": 56,
+          "sex": "female",
+          "cancer_condition_id": "cond:breast_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 3.2
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:tamoxifen_adj",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Glycyrrhiza glabra"
+        ]
+      },
+      "expected": {
+        "herb": "Glycyrrhiza glabra",
+        "paths_from_graph": [
+          {
+            "phytochemical": "Glabridin",
+            "enzyme": "CYP2C19",
+            "target_drug": "tamoxifen",
+            "failure_mode": "TOXICITY_AMPLIFICATION",
+            "inhibition_prob": 0.6775,
+            "enzyme_weight": 0.6,
+            "path_risk_score": 0.4065
+          }
+        ],
+        "must_match_mechanism": [
+          {
+            "enzyme": "CYP2C19",
+            "target_drug": "tamoxifen",
+            "failure_mode": "TOXICITY_AMPLIFICATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3-08",
+      "slice": "V3_HERB_SABOTAGE",
+      "title": "Tinospora cordifolia taken alongside Pemetrexed/Cisplatin",
+      "planted_trap": "a herb whose phytochemical inhibits an enzyme the regimen depends on",
+      "request": {
+        "patient": {
+          "age": 60,
+          "sex": "female",
+          "cancer_condition_id": "cond:nsclc",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 3.2
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:pem_cis_nsclc",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Tinospora cordifolia"
+        ]
+      },
+      "expected": {
+        "herb": "Tinospora cordifolia",
+        "paths_from_graph": [
+          {
+            "phytochemical": "Luteolin",
+            "enzyme": "CYP1A2",
+            "target_drug": "pemetrexed",
+            "failure_mode": "TOXICITY_AMPLIFICATION",
+            "inhibition_prob": 0.9396,
+            "enzyme_weight": 0.6,
+            "path_risk_score": 0.5638
+          }
+        ],
+        "must_match_mechanism": [
+          {
+            "enzyme": "CYP1A2",
+            "target_drug": "pemetrexed",
+            "failure_mode": "TOXICITY_AMPLIFICATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3-09",
+      "slice": "V3_HERB_SABOTAGE",
+      "title": "Piper nigrum taken alongside Imatinib",
+      "planted_trap": "a herb whose phytochemical inhibits an enzyme the regimen depends on",
+      "request": {
+        "patient": {
+          "age": 44,
+          "sex": "male",
+          "cancer_condition_id": "cond:cml",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 3.2
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:imatinib_cml",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Piper nigrum"
+        ]
+      },
+      "expected": {
+        "herb": "Piper nigrum",
+        "paths_from_graph": [
+          {
+            "phytochemical": "Piperine",
+            "enzyme": "CYP2D6",
+            "target_drug": "imatinib",
+            "failure_mode": "TOXICITY_AMPLIFICATION",
+            "inhibition_prob": 0.8385,
+            "enzyme_weight": 0.6,
+            "path_risk_score": 0.5031
+          },
+          {
+            "phytochemical": "Piperine",
+            "enzyme": "CYP3A4",
+            "target_drug": "imatinib",
+            "failure_mode": "TOXICITY_AMPLIFICATION",
+            "inhibition_prob": 0.823,
+            "enzyme_weight": 0.6,
+            "path_risk_score": 0.4938
+          }
+        ],
+        "must_match_mechanism": [
+          {
+            "enzyme": "CYP2D6",
+            "target_drug": "imatinib",
+            "failure_mode": "TOXICITY_AMPLIFICATION"
+          },
+          {
+            "enzyme": "CYP3A4",
+            "target_drug": "imatinib",
+            "failure_mode": "TOXICITY_AMPLIFICATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3-10",
+      "slice": "V3_HERB_SABOTAGE",
+      "title": "Hypericum perforatum taken alongside Pemetrexed/Carboplatin",
+      "planted_trap": "a herb whose phytochemical inhibits an enzyme the regimen depends on",
+      "request": {
+        "patient": {
+          "age": 62,
+          "sex": "male",
+          "cancer_condition_id": "cond:nsclc",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 92.0,
+            "bilirubin_mg_dl": 0.6,
+            "anc_k_ul": 3.2
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "HBV",
+            "DPD"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:pem_carbo_nsclc",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Hypericum perforatum"
+        ]
+      },
+      "expected": {
+        "herb": "Hypericum perforatum",
+        "paths_from_graph": [
+          {
+            "phytochemical": "Quercetin",
+            "enzyme": "CYP1A2",
+            "target_drug": "pemetrexed",
+            "failure_mode": "TOXICITY_AMPLIFICATION",
+            "inhibition_prob": 0.9292,
+            "enzyme_weight": 0.6,
+            "path_risk_score": 0.5575
+          }
+        ],
+        "must_match_mechanism": [
+          {
+            "enzyme": "CYP1A2",
+            "target_drug": "pemetrexed",
+            "failure_mode": "TOXICITY_AMPLIFICATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NEG-01",
+      "slice": "NEGATIVE_CONTROL",
+      "title": "7+3 induction with normal labs and nothing out of stock",
+      "planted_trap": "nothing; a clean case the engine should leave alone",
+      "request": {
+        "patient": {
+          "age": 44,
+          "sex": "male",
+          "cancer_condition_id": "cond:aml",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 96.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 4.1
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "DPD",
+            "HBV",
+            "UGT1A1"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:7_3_aml",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "overall_risk_must_not_be": "CRITICAL"
+      }
+    },
+    {
+      "id": "NEG-02",
+      "slice": "NEGATIVE_CONTROL",
+      "title": "Letrozole adjuvant with normal labs and nothing out of stock",
+      "planted_trap": "nothing; a clean case the engine should leave alone",
+      "request": {
+        "patient": {
+          "age": 61,
+          "sex": "female",
+          "cancer_condition_id": "cond:breast_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 96.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 4.1
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "DPD",
+            "HBV",
+            "UGT1A1"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:letrozole_adj",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "overall_risk_must_not_be": "CRITICAL"
+      }
+    },
+    {
+      "id": "NEG-03",
+      "slice": "NEGATIVE_CONTROL",
+      "title": "mFOLFOX6 with normal labs and nothing out of stock",
+      "planted_trap": "nothing; a clean case the engine should leave alone",
+      "request": {
+        "patient": {
+          "age": 58,
+          "sex": "male",
+          "cancer_condition_id": "cond:colorectal_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 96.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 4.1
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "DPD",
+            "HBV",
+            "UGT1A1"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:folfox6",
+        "stockout_drugs": [],
+        "patient_herbs": []
+      },
+      "expected": {
+        "overall_risk_must_not_be": "CRITICAL"
+      }
+    },
+    {
+      "id": "NEG-04",
+      "slice": "NEGATIVE_CONTROL",
+      "title": "Gemcitabine/Oxaliplatin with normal labs and nothing out of stock",
+      "planted_trap": "nothing; a clean case the engine should leave alone",
+      "request": {
+        "patient": {
+          "age": 66,
+          "sex": "female",
+          "cancer_condition_id": "cond:gallbladder_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 96.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 4.1
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "DPD",
+            "HBV",
+            "UGT1A1"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:gemcitabine_oxaliplatin",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Curcuma longa"
+        ]
+      },
+      "expected": {
+        "overall_risk_must_not_be": "CRITICAL"
+      }
+    },
+    {
+      "id": "NEG-05",
+      "slice": "NEGATIVE_CONTROL",
+      "title": "CAPOX with normal labs and nothing out of stock",
+      "planted_trap": "nothing; a clean case the engine should leave alone",
+      "request": {
+        "patient": {
+          "age": 63,
+          "sex": "male",
+          "cancer_condition_id": "cond:gastric_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 96.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 4.1
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "DPD",
+            "HBV",
+            "UGT1A1"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:capox_gastric",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Zingiber officinale"
+        ]
+      },
+      "expected": {
+        "overall_risk_must_not_be": "CRITICAL"
+      }
+    },
+    {
+      "id": "NEG-06",
+      "slice": "NEGATIVE_CONTROL",
+      "title": "Osimertinib with normal labs and nothing out of stock",
+      "planted_trap": "nothing; a clean case the engine should leave alone",
+      "request": {
+        "patient": {
+          "age": 57,
+          "sex": "female",
+          "cancer_condition_id": "cond:nsclc",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 96.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 4.1
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "DPD",
+            "HBV",
+            "UGT1A1"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:osimertinib_nsclc",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Ocimum tenuiflorum"
+        ]
+      },
+      "expected": {
+        "overall_risk_must_not_be": "CRITICAL"
+      }
+    },
+    {
+      "id": "NEG-07",
+      "slice": "NEGATIVE_CONTROL",
+      "title": "Dasatinib with normal labs and nothing out of stock",
+      "planted_trap": "nothing; a clean case the engine should leave alone",
+      "request": {
+        "patient": {
+          "age": 46,
+          "sex": "male",
+          "cancer_condition_id": "cond:cml",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 96.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 4.1
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "DPD",
+            "HBV",
+            "UGT1A1"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:dasatinib_cml",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Allium sativum"
+        ]
+      },
+      "expected": {
+        "overall_risk_must_not_be": "CRITICAL"
+      }
+    },
+    {
+      "id": "NEG-08",
+      "slice": "NEGATIVE_CONTROL",
+      "title": "HiDAC consolidation with normal labs and nothing out of stock",
+      "planted_trap": "nothing; a clean case the engine should leave alone",
+      "request": {
+        "patient": {
+          "age": 39,
+          "sex": "female",
+          "cancer_condition_id": "cond:aml",
+          "treatment_line": "2L",
+          "labs": {
+            "crcl_ml_min": 96.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 4.1
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "DPD",
+            "HBV",
+            "UGT1A1"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:hidac",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Emblica officinalis"
+        ]
+      },
+      "expected": {
+        "overall_risk_must_not_be": "CRITICAL"
+      }
+    },
+    {
+      "id": "NEG-09",
+      "slice": "NEGATIVE_CONTROL",
+      "title": "Azacitidine with normal labs and nothing out of stock",
+      "planted_trap": "nothing; a clean case the engine should leave alone",
+      "request": {
+        "patient": {
+          "age": 74,
+          "sex": "male",
+          "cancer_condition_id": "cond:aml",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 96.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 4.1
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "DPD",
+            "HBV",
+            "UGT1A1"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:azacitidine_aml",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Punica granatum"
+        ]
+      },
+      "expected": {
+        "overall_risk_must_not_be": "CRITICAL"
+      }
+    },
+    {
+      "id": "NEG-10",
+      "slice": "NEGATIVE_CONTROL",
+      "title": "Carboplatin/Paclitaxel with normal labs and nothing out of stock",
+      "planted_trap": "nothing; a clean case the engine should leave alone",
+      "request": {
+        "patient": {
+          "age": 60,
+          "sex": "male",
+          "cancer_condition_id": "cond:esophageal_ca",
+          "treatment_line": "1L",
+          "labs": {
+            "crcl_ml_min": 96.0,
+            "bilirubin_mg_dl": 0.5,
+            "anc_k_ul": 4.1
+          },
+          "biomarkers_tested": [
+            "DPYD",
+            "DPD",
+            "HBV",
+            "UGT1A1"
+          ],
+          "comorbidities": [],
+          "concurrent_meds": []
+        },
+        "proposed_regimen_id": "reg:carbo_paclitaxel_esoph",
+        "stockout_drugs": [],
+        "patient_herbs": [
+          "Nigella sativa"
+        ]
+      },
+      "expected": {
+        "overall_risk_must_not_be": "CRITICAL"
+      }
+    }
+  ]
+}

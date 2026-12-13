@@ -1,0 +1,474 @@
+{
+  "overall_risk": "CRITICAL",
+  "request_echo": {
+    "patient": {
+      "age": 61,
+      "sex": "M",
+      "cancer_condition_id": "cond:gastric_ca",
+      "treatment_line": "1L",
+      "labs": {
+        "crcl_ml_min": 52.0,
+        "bilirubin_mg_dl": 0.9,
+        "anc_k_ul": 1.2
+      },
+      "biomarkers_tested": [],
+      "comorbidities": [
+        "chronic_kidney_disease"
+      ],
+      "concurrent_meds": [
+        "warfarin"
+      ]
+    },
+    "proposed_regimen_id": "reg:dcf_gastric",
+    "stockout_drugs": [
+      "cisplatin"
+    ],
+    "patient_herbs": [
+      "black pepper"
+    ]
+  },
+  "proposed_regimen_name": "DCF",
+  "proposed_regimen_drugs": [
+    "cisplatin",
+    "docetaxel",
+    "fluorouracil"
+  ],
+  "prosecutor_flags": [
+    {
+      "id": "v1_cisplatin_crcl",
+      "vector": "V1_CLINICAL",
+      "severity": "CRITICAL",
+      "title": "Cisplatin at CrCl 52.0 mL/min",
+      "mechanism": "Cisplatin carries cumulative, dose-related nephrotoxicity. The label contraindicates it in preexisting renal impairment, and the specification sets a CrCl floor of 60 mL/min.",
+      "recommended_action": "Do not give cisplatin at this creatinine clearance. Consider carboplatin with AUC dosing, or dose-adjust strictly per label with renal monitoring.",
+      "evidence_refs": [
+        "openfda:2bf8d2fb-80c8-401d-8e9b-d58463f5e954:contraindications_text",
+        "spec:3-vector-oncology-redteamer/phase3-vector1-thresholds"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:2bf8d2fb-80c8-401d-8e9b-d58463f5e954:contraindications_text",
+          "kind": "openfda_label",
+          "provenance": "real_download",
+          "text": "CONTRAINDICATIONS Cisplatin is contraindicated in patients with preexisting renal impairment."
+        },
+        {
+          "ref": "spec:3-vector-oncology-redteamer/phase3-vector1-thresholds",
+          "kind": "spec_assertion",
+          "provenance": "spec",
+          "text": "spec Phase 3: 'creatinine clearance < 60 mL/min warning for cisplatin'"
+        }
+      ]
+    },
+    {
+      "id": "v1_docetaxel_anc",
+      "vector": "V1_CLINICAL",
+      "severity": "CRITICAL",
+      "title": "Docetaxel at ANC 1.2 x10^3/uL",
+      "mechanism": "The docetaxel label states it must not be administered below 1500 neutrophils/mm3 because of treatment-related mortality from febrile neutropenia.",
+      "recommended_action": "Hold docetaxel and recheck the count. Treat only once the ANC has recovered above the label floor.",
+      "evidence_refs": [
+        "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7:boxed_warning"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7:boxed_warning",
+          "kind": "openfda_label",
+          "provenance": "real_download",
+          "text": "Do not administer Docetaxel Injection to patients with neutrophil counts of <1500 cells/mm 3 ."
+        }
+      ]
+    },
+    {
+      "id": "v1_cisplatin_ckd",
+      "vector": "V1_CLINICAL",
+      "severity": "HIGH",
+      "title": "Cisplatin with recorded chronic kidney disease",
+      "mechanism": "The cisplatin label lists preexisting renal impairment as a contraindication, independent of the measured clearance on the day.",
+      "recommended_action": "Review whether cisplatin is appropriate at all; a platinum substitution is usually preferred.",
+      "evidence_refs": [
+        "openfda:2bf8d2fb-80c8-401d-8e9b-d58463f5e954:contraindications_text"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:2bf8d2fb-80c8-401d-8e9b-d58463f5e954:contraindications_text",
+          "kind": "openfda_label",
+          "provenance": "real_download",
+          "text": "CONTRAINDICATIONS Cisplatin is contraindicated in patients with preexisting renal impairment."
+        }
+      ]
+    },
+    {
+      "id": "v1_fluorouracil_dpd",
+      "vector": "V1_CLINICAL",
+      "severity": "HIGH",
+      "title": "5-FU with no DPYD result on file",
+      "mechanism": "The fluorouracil boxed warning requires DPYD genotyping before initiation. Complete DPD deficiency can cause fatal toxicity, and no dose has been shown to be safe in it.",
+      "recommended_action": "Order DPYD genotyping before the first dose, or document why immediate treatment cannot wait.",
+      "evidence_refs": [
+        "openfda:199ef964-8a9b-403e-a2ae-759280b3d1d1:boxed_warning"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:199ef964-8a9b-403e-a2ae-759280b3d1d1:boxed_warning",
+          "kind": "openfda_label",
+          "provenance": "real_download",
+          "text": "WARNING: SERIOUS ADVERSE REACTIONS OR DEATH IN PATIENTS WITH COMPLETE DPD DEFICIENCY Increased Risk of Serious Adverse Reactions or Death in Patients with Complete DPD Deficiency Test patients for genetic variants of DPYD prior to initiating fluorouracil unless immediate treatment is necessary."
+        }
+      ]
+    },
+    {
+      "id": "v1_fluorouracil_vka",
+      "vector": "V1_CLINICAL",
+      "severity": "HIGH",
+      "title": "5-FU with a vitamin K antagonist",
+      "mechanism": "Fluoropyrimidines alter the anticoagulant effect of vitamin K antagonists, raising PT/INR and bleeding risk.",
+      "recommended_action": "Increase INR monitoring frequency and review the anticoagulant plan with the prescribing team.",
+      "evidence_refs": [
+        "openfda:199ef964-8a9b-403e-a2ae-759280b3d1d1:warnings_text"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:199ef964-8a9b-403e-a2ae-759280b3d1d1:warnings_text",
+          "kind": "openfda_label",
+          "provenance": "real_download",
+          "text": "( 5.8 ) Increased Risk of Elevated INR with Warfarin: Concurrent administration with warfarin can result in clinically significant increases in coagulation parameters: Closely monitor INR and prothrombin time."
+        }
+      ]
+    },
+    {
+      "id": "v1_faers_fluorouracil_warfarin_international_normalised_ratio_increased",
+      "vector": "V1_CLINICAL",
+      "severity": "HIGH",
+      "title": "International Normalised Ratio Increased is reported 52.4 times as often when warfarin is taken with fluorouracil",
+      "mechanism": "In FDA adverse-event reports, international normalised ratio increased appears 52.4 times as often among the 21 reports naming both fluorouracil and warfarin as it does among reports of fluorouracil without warfarin (PRR 42.9 against the whole database, chi-square 861). This is a reporting pattern, not evidence that the combination caused it. 4 further reaction(s) for this pair also cleared both tests.",
+      "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while fluorouracil is given, and watch for international normalised ratio increased.",
+      "evidence_refs": [
+        "openfda:faers:fluorouracil+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:faers:fluorouracil+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED",
+          "kind": "openfda_faers",
+          "provenance": "real_download",
+          "text": "FAERS 2x2 for fluorouracil with warfarin: a=21 reports of international normalised ratio increased on the pair, b=340 other reactions on the pair, c=28521 reports of international normalised ratio increased without the pair, d=21025277 remaining reports. PRR 42.94, chi-square 860.8. Against fluorouracil without warfarin, the reaction is reported 52.4 times as often."
+        }
+      ]
+    },
+    {
+      "id": "v1_faers_fluorouracil_warfarin_drug_interaction",
+      "vector": "V1_CLINICAL",
+      "severity": "HIGH",
+      "title": "Drug Interaction is reported 8.4 times as often when warfarin is taken with fluorouracil",
+      "mechanism": "In FDA adverse-event reports, drug interaction appears 8.4 times as often among the 17 reports naming both fluorouracil and warfarin as it does among reports of fluorouracil without warfarin (PRR 5.7 against the whole database, chi-square 67). This is a reporting pattern, not evidence that the combination caused it. 4 further reaction(s) for this pair also cleared both tests.",
+      "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while fluorouracil is given, and watch for drug interaction.",
+      "evidence_refs": [
+        "openfda:faers:fluorouracil+warfarin:DRUG INTERACTION"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:faers:fluorouracil+warfarin:DRUG INTERACTION",
+          "kind": "openfda_faers",
+          "provenance": "real_download",
+          "text": "FAERS 2x2 for fluorouracil with warfarin: a=17 reports of drug interaction on the pair, b=344 other reactions on the pair, c=172989 reports of drug interaction without the pair, d=20880809 remaining reports. PRR 5.73, chi-square 66.9. Against fluorouracil without warfarin, the reaction is reported 8.4 times as often."
+        }
+      ]
+    },
+    {
+      "id": "v1_faers_cisplatin_warfarin_international_normalised_ratio_increased",
+      "vector": "V1_CLINICAL",
+      "severity": "HIGH",
+      "title": "International Normalised Ratio Increased is reported 131.4 times as often when warfarin is taken with cisplatin",
+      "mechanism": "In FDA adverse-event reports, international normalised ratio increased appears 131.4 times as often among the 24 reports naming both cisplatin and warfarin as it does among reports of cisplatin without warfarin (PRR 92.3 against the whole database, chi-square 2168). This is a reporting pattern, not evidence that the combination caused it. 4 further reaction(s) for this pair also cleared both tests.",
+      "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while cisplatin is given, and watch for international normalised ratio increased.",
+      "evidence_refs": [
+        "openfda:faers:cisplatin+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:faers:cisplatin+warfarin:INTERNATIONAL NORMALISED RATIO INCREASED",
+          "kind": "openfda_faers",
+          "provenance": "real_download",
+          "text": "FAERS 2x2 for cisplatin with warfarin: a=24 reports of international normalised ratio increased on the pair, b=168 other reactions on the pair, c=28518 reports of international normalised ratio increased without the pair, d=21025449 remaining reports. PRR 92.28, chi-square 2168.2. Against cisplatin without warfarin, the reaction is reported 131.4 times as often."
+        }
+      ]
+    },
+    {
+      "id": "v1_faers_cisplatin_warfarin_drug_interaction",
+      "vector": "V1_CLINICAL",
+      "severity": "HIGH",
+      "title": "Drug Interaction is reported 31.3 times as often when warfarin is taken with cisplatin",
+      "mechanism": "In FDA adverse-event reports, drug interaction appears 31.3 times as often among the 37 reports naming both cisplatin and warfarin as it does among reports of cisplatin without warfarin (PRR 23.5 against the whole database, chi-square 802). This is a reporting pattern, not evidence that the combination caused it. 4 further reaction(s) for this pair also cleared both tests.",
+      "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while cisplatin is given, and watch for drug interaction.",
+      "evidence_refs": [
+        "openfda:faers:cisplatin+warfarin:DRUG INTERACTION"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:faers:cisplatin+warfarin:DRUG INTERACTION",
+          "kind": "openfda_faers",
+          "provenance": "real_download",
+          "text": "FAERS 2x2 for cisplatin with warfarin: a=37 reports of drug interaction on the pair, b=155 other reactions on the pair, c=172969 reports of drug interaction without the pair, d=20880998 remaining reports. PRR 23.46, chi-square 801.9. Against cisplatin without warfarin, the reaction is reported 31.3 times as often."
+        }
+      ]
+    },
+    {
+      "id": "v1_faers_cisplatin_warfarin_neutropenic_sepsis",
+      "vector": "V1_CLINICAL",
+      "severity": "HIGH",
+      "title": "Neutropenic Sepsis is reported 8.5 times as often when warfarin is taken with cisplatin",
+      "mechanism": "In FDA adverse-event reports, neutropenic sepsis appears 8.5 times as often among the 13 reports naming both cisplatin and warfarin as it does among reports of cisplatin without warfarin (PRR 199.7 against the whole database, chi-square 2567). This is a reporting pattern, not evidence that the combination caused it. 4 further reaction(s) for this pair also cleared both tests.",
+      "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while cisplatin is given, and watch for neutropenic sepsis.",
+      "evidence_refs": [
+        "openfda:faers:cisplatin+warfarin:NEUTROPENIC SEPSIS"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:faers:cisplatin+warfarin:NEUTROPENIC SEPSIS",
+          "kind": "openfda_faers",
+          "provenance": "real_download",
+          "text": "FAERS 2x2 for cisplatin with warfarin: a=13 reports of neutropenic sepsis on the pair, b=179 other reactions on the pair, c=7137 reports of neutropenic sepsis without the pair, d=21046830 remaining reports. PRR 199.74, chi-square 2566.9. Against cisplatin without warfarin, the reaction is reported 8.5 times as often."
+        }
+      ]
+    },
+    {
+      "id": "v1_faers_docetaxel_warfarin_gastrointestinal_haemorrhage",
+      "vector": "V1_CLINICAL",
+      "severity": "HIGH",
+      "title": "Gastrointestinal Haemorrhage is reported 14.5 times as often when warfarin is taken with docetaxel",
+      "mechanism": "In FDA adverse-event reports, gastrointestinal haemorrhage appears 14.5 times as often among the 14 reports naming both docetaxel and warfarin as it does among reports of docetaxel without warfarin (PRR 11.7 against the whole database, chi-square 137). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+      "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while docetaxel is given, and watch for gastrointestinal haemorrhage.",
+      "evidence_refs": [
+        "openfda:faers:docetaxel+warfarin:GASTROINTESTINAL HAEMORRHAGE"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:faers:docetaxel+warfarin:GASTROINTESTINAL HAEMORRHAGE",
+          "kind": "openfda_faers",
+          "provenance": "real_download",
+          "text": "FAERS 2x2 for docetaxel with warfarin: a=14 reports of gastrointestinal haemorrhage on the pair, b=222 other reactions on the pair, c=107191 reports of gastrointestinal haemorrhage without the pair, d=20946732 remaining reports. PRR 11.65, chi-square 137.0. Against docetaxel without warfarin, the reaction is reported 14.5 times as often."
+        }
+      ]
+    },
+    {
+      "id": "v1_faers_docetaxel_warfarin_pleural_effusion",
+      "vector": "V1_CLINICAL",
+      "severity": "HIGH",
+      "title": "Pleural Effusion is reported 4.6 times as often when warfarin is taken with docetaxel",
+      "mechanism": "In FDA adverse-event reports, pleural effusion appears 4.6 times as often among the 14 reports naming both docetaxel and warfarin as it does among reports of docetaxel without warfarin (PRR 19.5 against the whole database, chi-square 246). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+      "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while docetaxel is given, and watch for pleural effusion.",
+      "evidence_refs": [
+        "openfda:faers:docetaxel+warfarin:PLEURAL EFFUSION"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:faers:docetaxel+warfarin:PLEURAL EFFUSION",
+          "kind": "openfda_faers",
+          "provenance": "real_download",
+          "text": "FAERS 2x2 for docetaxel with warfarin: a=14 reports of pleural effusion on the pair, b=222 other reactions on the pair, c=64139 reports of pleural effusion without the pair, d=20989784 remaining reports. PRR 19.47, chi-square 246.0. Against docetaxel without warfarin, the reaction is reported 4.6 times as often."
+        }
+      ]
+    },
+    {
+      "id": "v1_faers_fluorouracil_warfarin_dehydration",
+      "vector": "V1_CLINICAL",
+      "severity": "MODERATE",
+      "title": "Dehydration is reported 2.9 times as often when warfarin is taken with fluorouracil",
+      "mechanism": "In FDA adverse-event reports, dehydration appears 2.9 times as often among the 23 reports naming both fluorouracil and warfarin as it does among reports of fluorouracil without warfarin (PRR 10.0 against the whole database, chi-square 189). This is a reporting pattern, not evidence that the combination caused it. 4 further reaction(s) for this pair also cleared both tests.",
+      "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while fluorouracil is given, and watch for dehydration.",
+      "evidence_refs": [
+        "openfda:faers:fluorouracil+warfarin:DEHYDRATION"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:faers:fluorouracil+warfarin:DEHYDRATION",
+          "kind": "openfda_faers",
+          "provenance": "real_download",
+          "text": "FAERS 2x2 for fluorouracil with warfarin: a=23 reports of dehydration on the pair, b=338 other reactions on the pair, c=133486 reports of dehydration without the pair, d=20920312 remaining reports. PRR 10.05, chi-square 188.6. Against fluorouracil without warfarin, the reaction is reported 2.9 times as often."
+        }
+      ]
+    },
+    {
+      "id": "v1_faers_docetaxel_warfarin_hair_colour_changes",
+      "vector": "V1_CLINICAL",
+      "severity": "MODERATE",
+      "title": "Hair Colour Changes is reported 2.4 times as often when warfarin is taken with docetaxel",
+      "mechanism": "In FDA adverse-event reports, hair colour changes appears 2.4 times as often among the 48 reports naming both docetaxel and warfarin as it does among reports of docetaxel without warfarin (PRR 345.1 against the whole database, chi-square 16413). This is a reporting pattern, not evidence that the combination caused it. 3 further reaction(s) for this pair also cleared both tests.",
+      "recommended_action": "Review whether warfarin can be held, substituted or monitored more closely while docetaxel is given, and watch for hair colour changes.",
+      "evidence_refs": [
+        "openfda:faers:docetaxel+warfarin:HAIR COLOUR CHANGES"
+      ],
+      "evidence": [
+        {
+          "ref": "openfda:faers:docetaxel+warfarin:HAIR COLOUR CHANGES",
+          "kind": "openfda_faers",
+          "provenance": "real_download",
+          "text": "FAERS 2x2 for docetaxel with warfarin: a=48 reports of hair colour changes on the pair, b=188 other reactions on the pair, c=12410 reports of hair colour changes without the pair, d=21041513 remaining reports. PRR 345.06, chi-square 16413.1. Against docetaxel without warfarin, the reaction is reported 2.4 times as often."
+        }
+      ]
+    }
+  ],
+  "shortage_substitutes": [
+    {
+      "regimen_id": "reg:folfox_gastric",
+      "regimen_name": "mFOLFOX6",
+      "drugs": [
+        "fluorouracil",
+        "oxaliplatin"
+      ],
+      "penalty_score": 0.016,
+      "penalty_breakdown": {
+        "intent_gap": 0.0,
+        "evidence_gap": 0.0458,
+        "toxicity_delta": 0.0,
+        "formula": "0.45*IntentGap + 0.35*EvidenceGap + 0.20*ToxicityDelta"
+      },
+      "evidence_studies": 8,
+      "evidence_studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "stock_safe": true,
+      "new_warning_count": 0,
+      "evidence_refs": [
+        "hemonc:SYNHEMONC0029"
+      ]
+    }
+  ],
+  "herb_sabotage_alerts": [
+    {
+      "herb": "Piper nigrum",
+      "herb_common_names": [
+        "black pepper",
+        "kali mirch",
+        "golmirch"
+      ],
+      "phytochemical": "Piperine",
+      "phytochemical_id": "SYNIMPHY00001",
+      "enzyme": "CYP3A4",
+      "target_drug": "docetaxel",
+      "failure_mode": "TOXICITY_AMPLIFICATION",
+      "inhibition_prob": 0.823,
+      "enzyme_weight": 1.0,
+      "path_risk_score": 0.823,
+      "severity": "CRITICAL",
+      "mechanism": "Piperine from Piper nigrum inhibits CYP3A4 (p = 0.82). The docetaxel label states that CYP3A4 is a primary clearance pathway for docetaxel, so inhibiting it raises exposure to docetaxel.",
+      "pause_guidance": "Ask the patient to stop Piper nigrum before and during docetaxel, and watch for the toxicities on the docetaxel label. With the clearance pathway inhibited, a standard dose behaves like a larger one.",
+      "model_version": "lgbm_cyp3a4_v1",
+      "evidence_refs": [
+        "spec:3-vector-oncology-redteamer/phase2-acceptance",
+        "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+        "imppat:SYNIMPHY00001"
+      ],
+      "evidence": [
+        {
+          "ref": "spec:3-vector-oncology-redteamer/phase2-acceptance",
+          "kind": "spec_assertion",
+          "provenance": "spec",
+          "text": "Phase 2, Toxicity Amplification: 'piperine inhibiting CYP3A4 during docetaxel/paclitaxel therapy'"
+        },
+        {
+          "ref": "openfda:00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+          "kind": "openfda_label",
+          "provenance": "real_download",
+          "text": "Metabolism Docetaxel is metabolized by the CYP3A4 isoenzyme in vitro [see Drug Interactions (7) ]."
+        },
+        {
+          "ref": "imppat:SYNIMPHY00001",
+          "kind": "imppat_phytochemical",
+          "provenance": "SYNTHETIC_FIXTURE",
+          "text": "Piper nigrum (black pepper, kali mirch, golmirch) contains Piperine."
+        }
+      ]
+    }
+  ],
+  "sabotage_subgraph": {
+    "nodes": [
+      {
+        "id": "herb:piper_nigrum",
+        "kind": "IndianHerb",
+        "label": "Piper nigrum",
+        "column": 0,
+        "provenance": "SYNTHETIC_FIXTURE"
+      },
+      {
+        "id": "chem:SYNIMPHY00001",
+        "kind": "Phytochemical",
+        "label": "Piperine",
+        "column": 1,
+        "provenance": "SYNTHETIC_FIXTURE"
+      },
+      {
+        "id": "enz:CYP3A4",
+        "kind": "MetabolicEnzyme",
+        "label": "CYP3A4",
+        "column": 2,
+        "provenance": null
+      },
+      {
+        "id": "drug:docetaxel",
+        "kind": "ChemoDrug",
+        "label": "docetaxel",
+        "column": 3,
+        "provenance": "real_download"
+      }
+    ],
+    "edges": [
+      {
+        "id": "herb:piper_nigrum->chem:SYNIMPHY00001",
+        "source": "herb:piper_nigrum",
+        "target": "chem:SYNIMPHY00001",
+        "rel": "CONTAINS_COMPOUND",
+        "label": "contains",
+        "failure_mode": null,
+        "probability": null
+      },
+      {
+        "id": "chem:SYNIMPHY00001->enz:CYP3A4",
+        "source": "chem:SYNIMPHY00001",
+        "target": "enz:CYP3A4",
+        "rel": "INHIBITS",
+        "label": "inhibits p=0.82",
+        "failure_mode": "TOXICITY_AMPLIFICATION",
+        "probability": 0.823
+      },
+      {
+        "id": "drug:docetaxel->enz:CYP3A4",
+        "source": "drug:docetaxel",
+        "target": "enz:CYP3A4",
+        "rel": "METABOLIZED_BY",
+        "label": "primary pathway",
+        "failure_mode": null,
+        "probability": null
+      }
+    ]
+  },
+  "llm_verification": {
+    "status": "NOT_RUN",
+    "provider": "gemini",
+    "model": null,
+    "narrative": null,
+    "citation_check_passed": null,
+    "invented_source_ids": [],
+    "detail": "The verifier was skipped for this call."
+  },
+  "data_provenance": {
+    "sources": {
+      "openfda": "real_download",
+      "hemonc_regimens": "SYNTHETIC_FIXTURE",
+      "hemonc_drug_and_condition_identity": "real_download",
+      "imppat": "SYNTHETIC_FIXTURE",
+      "cyp450_bioassay": "real_download"
+    },
+    "synthetic_sources": [
+      "hemonc_regimens",
+      "imppat"
+    ],
+    "blocked_sources": {},
+    "warning": "Some of this analysis rests on labelled synthetic fixtures, not real data: hemonc_regimens, imppat. Findings that depend on them are marked SYNTHETIC_FIXTURE in their own citations and must not be read as real evidence."
+  },
+  "unresolved_checks": [
+    "Docetaxel: I could not check whether the bilirubin is above the laboratory's upper limit of normal, because no source supplies the number. The docetaxel label says 'Avoid the use of Docetaxel Injection in patients with bilirubin > upper limit of normal (ULN)', and the ULN itself is specific to each laboratory."
+  ],
+  "disclaimer": "Decision-Support Research Prototype - Clinician Verification Required",
+  "elapsed_ms": 0
+}

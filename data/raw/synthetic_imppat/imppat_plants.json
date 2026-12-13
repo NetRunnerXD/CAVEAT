@@ -1,0 +1,288 @@
+{
+  "_PROVENANCE": "SYNTHETIC_FIXTURE",
+  "_WARNING": "This file is a synthetic stand-in, NOT real data. The official source host was unreachable from the build environment. Do not use for clinical decisions.",
+  "_STANDS_IN_FOR": "IMPPAT 2.0 (cb.imsc.res.in/imppat) - 4,010 plants / 17,967 compounds",
+  "_NOTE": "Botanical names, common names and SMILES are real public facts. phytochemical_id values are synthetic placeholders (SYNIMPHY*), not IMPPAT accessions. Coverage is a small sample, not the full database.",
+  "_smiles_dropped_on_formula_check": [
+    {
+      "name": "Hyperforin",
+      "reason": "formula mismatch: got C37H56O3, expected C35H52O4"
+    }
+  ],
+  "plants": [
+    {
+      "botanical_name": "Piper nigrum",
+      "common_names": [
+        "black pepper",
+        "kali mirch",
+        "golmirch"
+      ],
+      "plant_part": "fruit",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00001",
+          "name": "Piperine",
+          "canonical_smiles": "O=C(/C=C/C=C/c1ccc2OCOc2c1)N1CCCCC1",
+          "molecular_formula": "C17H19NO3"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Piper longum",
+      "common_names": [
+        "long pepper",
+        "pippali"
+      ],
+      "plant_part": "fruit",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00002",
+          "name": "Piperlongumine",
+          "canonical_smiles": "COc1cc(/C=C/C(=O)N2CCC=CC2=O)cc(OC)c1OC",
+          "molecular_formula": "C17H19NO5"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Curcuma longa",
+      "common_names": [
+        "turmeric",
+        "haldi",
+        "haridra"
+      ],
+      "plant_part": "rhizome",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00003",
+          "name": "Curcumin",
+          "canonical_smiles": "COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O",
+          "molecular_formula": "C21H20O6"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Glycyrrhiza glabra",
+      "common_names": [
+        "licorice",
+        "mulethi",
+        "yashtimadhu"
+      ],
+      "plant_part": "root",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00004",
+          "name": "Liquiritigenin",
+          "canonical_smiles": "O=C1CC(c2ccc(O)cc2)Oc2cc(O)ccc21",
+          "molecular_formula": "C15H12O4"
+        },
+        {
+          "phytochemical_id": "SYNIMPHY00005",
+          "name": "Glabridin",
+          "canonical_smiles": "CC1(C)C=Cc2c(O1)cc1c(c2)OCC(c2ccc(O)cc2O)C1",
+          "molecular_formula": "C20H20O4"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Hypericum perforatum",
+      "common_names": [
+        "st john's wort",
+        "basant"
+      ],
+      "plant_part": "aerial part",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00006",
+          "name": "Quercetin",
+          "canonical_smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+          "molecular_formula": "C15H10O7"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Zingiber officinale",
+      "common_names": [
+        "ginger",
+        "adrak",
+        "shunthi"
+      ],
+      "plant_part": "rhizome",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00007",
+          "name": "6-Gingerol",
+          "canonical_smiles": "CCCCCC(O)CC(=O)CCc1ccc(O)c(OC)c1",
+          "molecular_formula": "C17H26O4"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Allium sativum",
+      "common_names": [
+        "garlic",
+        "lahsun",
+        "rasona"
+      ],
+      "plant_part": "bulb",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00008",
+          "name": "Allicin",
+          "canonical_smiles": "C=CCSS(=O)CC=C",
+          "molecular_formula": "C6H10OS2"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Ocimum tenuiflorum",
+      "common_names": [
+        "holy basil",
+        "tulsi",
+        "tulasi"
+      ],
+      "plant_part": "leaf",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00009",
+          "name": "Eugenol",
+          "canonical_smiles": "C=CCc1ccc(O)c(OC)c1",
+          "molecular_formula": "C10H12O2"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Nigella sativa",
+      "common_names": [
+        "black cumin",
+        "kalonji"
+      ],
+      "plant_part": "seed",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00010",
+          "name": "Thymoquinone",
+          "canonical_smiles": "CC1=CC(=O)C(C(C)C)=CC1=O",
+          "molecular_formula": "C10H12O2"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Berberis aristata",
+      "common_names": [
+        "indian barberry",
+        "daruharidra",
+        "rasaut"
+      ],
+      "plant_part": "root bark",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00011",
+          "name": "Berberine",
+          "canonical_smiles": "COc1ccc2cc3[n+](cc2c1OC)CCc1cc2OCOc2cc1-3",
+          "molecular_formula": "C20H18NO4+"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Punica granatum",
+      "common_names": [
+        "pomegranate",
+        "anar",
+        "dadima"
+      ],
+      "plant_part": "pericarp",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00012",
+          "name": "Ellagic acid",
+          "canonical_smiles": "O=c1oc2c(O)c(O)cc3c(=O)oc4c(O)c(O)cc1c4c23",
+          "molecular_formula": "C14H6O8"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Emblica officinalis",
+      "common_names": [
+        "indian gooseberry",
+        "amla",
+        "amalaki"
+      ],
+      "plant_part": "fruit",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00013",
+          "name": "Gallic acid",
+          "canonical_smiles": "O=C(O)c1cc(O)c(O)c(O)c1",
+          "molecular_formula": "C7H6O5"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Capsicum annuum",
+      "common_names": [
+        "chilli",
+        "mirchi",
+        "lal mirch"
+      ],
+      "plant_part": "fruit",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00014",
+          "name": "Capsaicin",
+          "canonical_smiles": "COc1cc(CNC(=O)CCCC/C=C/C(C)C)ccc1O",
+          "molecular_formula": "C18H27NO3"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Rheum emodi",
+      "common_names": [
+        "indian rhubarb",
+        "revand chini"
+      ],
+      "plant_part": "rhizome",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00015",
+          "name": "Emodin",
+          "canonical_smiles": "Cc1cc(O)cc2c1C(=O)c1cc(O)cc(O)c1C2=O",
+          "molecular_formula": "C15H10O5"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Withania somnifera",
+      "common_names": [
+        "ashwagandha",
+        "indian ginseng",
+        "asgandh"
+      ],
+      "plant_part": "root",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00016",
+          "name": "Apigenin",
+          "canonical_smiles": "O=c1cc(-c2ccc(O)cc2)oc2cc(O)cc(O)c12",
+          "molecular_formula": "C15H10O5"
+        }
+      ]
+    },
+    {
+      "botanical_name": "Tinospora cordifolia",
+      "common_names": [
+        "guduchi",
+        "giloy",
+        "amrita"
+      ],
+      "plant_part": "stem",
+      "compounds": [
+        {
+          "phytochemical_id": "SYNIMPHY00017",
+          "name": "Luteolin",
+          "canonical_smiles": "O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+          "molecular_formula": "C15H10O6"
+        }
+      ]
+    }
+  ]
+}

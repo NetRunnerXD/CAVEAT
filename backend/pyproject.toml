@@ -1,0 +1,29 @@
+[project]
+name = "onco-redteamer-backend"
+version = "0.1.0"
+description = "3-Vector Oncology Regimen Red-Teamer - adversarial oncology safety engine"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2.7",
+    "pydantic-settings",
+    "networkx",
+    "duckdb",
+    "pandas",
+    "pyarrow",
+    "rdkit",
+    "lightgbm",
+    "scikit-learn",
+    "httpx",
+    "pytest",
+    "google-genai",
+    "python-dotenv",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CAVEAT - Oncology Regimen Red-Teamer</title>
+<meta name="claude:search" content="A clinical red-team workbench that argues against a proposed chemotherapy regimen across three vectors: FDA label rules, drug-shortage substitution and herb-chemotherapy interference. A left intake rail holds four demo cancer cases; the right workspace shows a risk banner and three tabs with flag cards, a ranked substitute table and a four-column herb to phytochemical to enzyme to drug pathway graph. It looks like a light clinical dashboard, similar to a pharmacy verification screen or tumour board tool." />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: #f8fafc; color: #0f172a;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #0f172a; }
+  header.app {
+    position: sticky; top: 0; z-index: 30;
+    border-bottom: 1px solid #e2e8f0; background: rgba(255,255,255,.95);
+    backdrop-filter: blur(6px);
+  }
+  .wrap { max-width: 1600px; margin: 0 auto; padding: 0 16px; }
+  header.app .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-top: 12px; padding-bottom: 12px; }
+  header.app h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+  header.app p { margin: 0; font-size: 14px; color: #64748b; }
+  main { padding-top: 24px; padding-bottom: 24px; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: repeat(12, minmax(0,1fr)); } .rail { grid-column: span 4; } .work { grid-column: span 8; } }
+  .rail-inner { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 16px; }
+
+  .card { border: 1px solid #e2e8f0; background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+  .card-pad { padding: 16px; }
+  h2.sec { font-size: 14px; font-weight: 600; margin: 0; }
+  p.sub { font-size: 12px; color: #64748b; margin: 2px 0 0; }
+  .lbl { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: #64748b; }
+
+  .badge { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #334155; border-radius: 4px; padding: 2px 8px; font-size: 12px; font-weight: 500; }
+  .badge.critical { border-color: #fda4af; background: #fff1f2; color: #9f1239; }
+  .badge.high { border-color: #fcd34d; background: #fffbeb; color: #78350f; }
+  .badge.clear { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+  .badge.fixture { border-color: #c4b5fd; background: #f5f3ff; color: #5b21b6; }
+  .badge.real { border-color: #7dd3fc; background: #f0f9ff; color: #075985; }
+  .badge.cite { cursor: pointer; background: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #475569; max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .badge.cite:hover { border-color: #64748b; background: #f8fafc; }
+
+  button { font: inherit; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 6px; border: 1px solid transparent; background: #0f172a; color: #fff; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; cursor: pointer; }
+  .btn:hover { background: #1e293b; }
+  .btn.outline { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+  .btn.outline:hover { background: #f1f5f9; }
+  .btn.sm { height: 32px; padding: 0 12px; font-size: 12px; border-radius: 4px; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+
+  select, .fakefield {
+    width: 100%; height: 36px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;
+    padding: 0 8px; font-size: 14px; color: #0f172a;
+  }
+  .fakefield { display: flex; align-items: center; color: #0f172a; }
+  .fakefield.muted { color: #94a3b8; }
+  .row3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .row2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .unit { font-size: 10px; color: #94a3b8; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack { display: flex; flex-direction: column; gap: 6px; }
+  .stack-lg { display: flex; flex-direction: column; gap: 20px; }
+
+  .risk { border-radius: 8px; border: 1px solid; padding: 16px; }
+  .risk.CRITICAL { border-color: #fda4af; background: #fff1f2; }
+  .risk.HIGH { border-color: #fcd34d; background: #fffbeb; }
+  .risk.MODERATE { border-color: #cbd5e1; background: #f1f5f9; }
+  .risk.CLEAR { border-color: #6ee7b7; background: #ecfdf5; }
+  .risk h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  .risk .counts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+  .risk .counts div { border: 1px solid rgba(255,255,255,.7); background: rgba(255,255,255,.8); border-radius: 6px; padding: 8px 12px; }
+  .risk .counts strong { display: block; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .risk .counts span { font-size: 12px; color: #64748b; }
+
+  .tabs { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #e2e8f0; background: #fff; border-radius: 6px; padding: 4px; }
+  .tab { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: #475569; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+  .tab:hover { color: #0f172a; }
+  .tab[aria-selected="true"] { background: #0f172a; color: #fff; }
+  .tab[aria-selected="true"] .badge { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.35); color: #fff; }
+  .panel { margin-top: 16px; }
+  [hidden] { display: none !important; }
+
+  .flag { border: 1px solid #e2e8f0; background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+  .flag.CRITICAL { border-left: 4px solid #e11d48; }
+  .flag.HIGH { border-left: 4px solid #f59e0b; }
+  .flag.MODERATE { border-left: 4px solid #94a3b8; }
+  .flag h4 { margin: 8px 0 0; font-size: 14px; font-weight: 600; }
+  .flag p { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #334155; }
+  .flag p.action { color: #0f172a; margin-top: 8px; }
+  .empty { border: 1px solid #e2e8f0; background: #fff; border-radius: 6px; padding: 24px; font-size: 14px; color: #64748b; line-height: 1.6; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead tr { background: #f8fafc; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { padding: 8px 12px; font-weight: 500; color: #475569; }
+  td { padding: 12px; vertical-align: top; border-bottom: 1px solid #f1f5f9; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .bar { height: 6px; width: 96px; border-radius: 999px; background: #f1f5f9; overflow: hidden; margin-top: 4px; }
+  .bar > div { height: 100%; border-radius: 999px; background: #334155; }
+  .tiny { font-size: 10px; color: #94a3b8; line-height: 1.4; margin-top: 4px; }
+
+  .graphbox { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 8px; overflow-x: auto; }
+  .gnode rect { fill: #fff; stroke-width: 2; }
+  .gnode .kindchip { font-size: 10px; font-weight: 500; }
+  .gnode .label { font-size: 13px; font-weight: 600; fill: #0f172a; }
+  .gnode .fix { font-size: 10px; font-weight: 500; fill: #6d28d9; }
+  .gedge { stroke-width: 2; fill: none; }
+  .gedge-label { font-size: 11px; fill: #334155; }
+
+  .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.4); z-index: 50; }
+  .drawer { position: fixed; inset: 0 0 0 auto; width: 100%; max-width: 36rem; background: #fff; border-left: 1px solid #e2e8f0; box-shadow: -8px 0 24px rgba(15,23,42,.12); z-index: 51; padding: 24px; overflow-y: auto; }
+  .drawer h3 { margin: 0; font-size: 16px; font-weight: 600; padding-right: 32px; }
+  .drawer .close { position: absolute; top: 16px; right: 16px; border: 0; background: transparent; color: #64748b; font-size: 20px; line-height: 1; cursor: pointer; }
+  .src { border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; }
+  .src.focus { border: 2px solid #94a3b8; background: #f8fafc; }
+  .src .ref { margin: 8px 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #64748b; word-break: break-all; }
+  blockquote { margin: 8px 0 0; border-left: 2px solid #cbd5e1; padding-left: 12px; font-size: 14px; line-height: 1.6; color: #1e293b; }
+
+  footer.app { position: sticky; bottom: 0; z-index: 30; border-top: 1px solid #e2e8f0; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); }
+  footer.app p { margin: 0; padding: 8px 16px; text-align: center; font-size: 12px; color: #64748b; }
+  .notice { border: 1px solid #c4b5fd; background: #f5f3ff; color: #4c1d95; border-radius: 8px; padding: 12px 16px; font-size: 13px; line-height: 1.6; }
+  .notice strong { color: #4c1d95; }
+</style>
+</head>
+<body>
+<header class="app">
+  <div class="wrap">
+    <h1>CAVEAT</h1>
+    <p>Chemotherapy Adversarial Verification of Enzymes, Alternatives and Toxicity</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice" style="margin-bottom:20px">
+    <strong>This page replays recorded engine output.</strong>
+    Every number, citation and pathway below came from a real call to the running
+    backend on <span id="capturedAt">—</span>, saved to a file and embedded here so the
+    page can be clicked through without the server. It is not talking to a live API, and
+    the intake fields are shown filled rather than editable. The running Next.js
+    dashboard is the same layout, reading the same routes live.
+  </p>
+
+  <div class="grid">
+    <!-- left rail -->
+    <aside class="rail">
+      <div class="rail-inner">
+        <div class="card card-pad">
+          <h2 class="sec">Patient and proposed regimen</h2>
+          <p class="sub">Everything here is sent to the engine as written. Nothing is inferred.</p>
+
+          <div class="stack-lg" style="margin-top:16px">
+            <div class="stack" style="background:rgba(241,245,249,.6); border:1px solid #e2e8f0; border-radius:6px; padding:12px">
+              <label class="lbl" for="preset">Load a demo trap case</label>
+              <select id="preset"></select>
+              <p class="sub" id="presetSummary"></p>
+              <div class="chips" id="presetTriggers"></div>
+              <p class="sub" id="presetQuiet"></p>
+            </div>
+
+            <div class="row2">
+              <div class="stack"><span class="lbl">Age</span><span class="fakefield" id="fAge"></span></div>
+              <div class="stack"><span class="lbl">Sex</span><span class="fakefield" id="fSex"></span></div>
+            </div>
+
+            <div class="stack"><span class="lbl">Cancer condition</span><span class="fakefield" id="fCondition"></span></div>
+            <div class="stack">
+              <span class="lbl">Proposed regimen</span><span class="fakefield" id="fRegimen"></span>
+              <span class="sub" id="fRegimenDrugs"></span>
+            </div>
+            <div class="stack"><span class="lbl">Treatment line</span><span class="fakefield" id="fLine"></span></div>
+
+            <div class="stack">
+              <span class="lbl">Organ function</span>
+              <div class="row3">
+                <div class="stack"><span class="fakefield" id="fCrcl"></span><span class="unit">CrCl mL/min</span></div>
+                <div class="stack"><span class="fakefield" id="fBili"></span><span class="unit">Bili mg/dL</span></div>
+                <div class="stack"><span class="fakefield" id="fAnc"></span><span class="unit">ANC x10³/µL</span></div>
+              </div>
+            </div>
+
+            <div class="stack"><span class="lbl">Comorbidities</span><div class="chips" id="fComorbid"></div></div>
+            <div class="stack">
+              <span class="lbl">Biomarkers already tested</span>
+              <div class="chips" id="fBiomarkers"></div>
+              <p class="sub">Anything left unselected counts as not on file, which some label rules treat as a risk in itself.</p>
+            </div>
+            <div class="stack"><span class="lbl">Concurrent medication</span><div class="chips" id="fMeds"></div></div>
+            <div class="stack"><span class="lbl">Pharmacy stockouts</span><div class="chips" id="fStockouts"></div></div>
+            <div class="stack">
+              <span class="lbl">Herbal and ayurvedic use</span>
+              <div class="chips" id="fHerbs"></div>
+              <p class="sub" style="color:#6d28d9">The herb catalogue is a labelled synthetic fixture. IMPPAT 2.0 could not be downloaded, so these entries stand in for its records.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- right workspace -->
+    <section class="work">
+      <div class="stack" style="gap:16px">
+        <div id="riskBanner"></div>
+
+        <div>
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" id="tab-brief" aria-selected="true" aria-controls="panel-brief">Prosecutor brief <span class="badge" id="cBrief">0</span></button>
+            <button class="tab" role="tab" id="tab-subs" aria-selected="false" aria-controls="panel-subs">Shortage substitutes <span class="badge" id="cSubs">0</span></button>
+            <button class="tab" role="tab" id="tab-graph" aria-selected="false" aria-controls="panel-graph">Herb-chemo pathway <span class="badge" id="cGraph">0</span></button>
+          </div>
+
+          <div class="panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief"></div>
+          <div class="panel" id="panel-subs" role="tabpanel" aria-labelledby="tab-subs" hidden></div>
+          <div class="panel" id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" hidden></div>
+        </div>
+
+        <div id="provenance"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="app">
+  <p>Decision-Support Research Prototype — Clinician Verification Required</p>
+</footer>
+
+<div id="drawerRoot"></div>
+
+<script id="captures" type="application/json">__CAPTURES__</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("captures").textContent);
+
+  var PRESETS = [
+    { id: "oral-tpf", label: "Oral cavity SCC - TPF, cisplatin stockout",
+      summary: "61-year-old on TPF with CrCl 48, ANC 1.1, no DPYD result, cisplatin out of stock, taking black pepper extract.",
+      triggers: ["V1_CLINICAL", "V2_SHORTAGE", "V3_HERB"] },
+    { id: "breast-tc", label: "Breast carcinoma - TC, docetaxel stockout",
+      summary: "54-year-old on TC with ANC 1.3 and docetaxel out of stock, taking black pepper and chilli extracts.",
+      triggers: ["V1_CLINICAL", "V2_SHORTAGE", "V3_HERB"] },
+    { id: "gallbladder-gemcis", label: "Gallbladder carcinoma - the specification's own case",
+      summary: "58-year-old on gemcitabine and cisplatin with CrCl 42, chronic kidney disease, warfarin and a cisplatin stockout.",
+      triggers: ["V1_CLINICAL", "V2_SHORTAGE"],
+      quiet: "No herb alert fires here. Neither gemcitabine nor cisplatin has a CYP450 clearance pathway on its FDA label, so there is no route for a herb to reach them in this build." },
+    { id: "breast-tamoxifen", label: "Breast carcinoma - adjuvant tamoxifen, efficacy neutralised",
+      summary: "49-year-old on adjuvant tamoxifen taking black pepper extract, which blocks the CYP2D6 step that activates it.",
+      triggers: ["V2_SHORTAGE", "V3_HERB"],
+      quiet: "No clinical flag fires here. None of the organ-function or interaction rules bound to a real FDA label in this build covers tamoxifen." }
+  ];
+
+  var COMORBIDITIES = [
+    { value: "chronic_kidney_disease", label: "Chronic kidney disease" },
+    { value: "hepatic_impairment", label: "Hepatic impairment" },
+    { value: "cardiac_dysfunction", label: "Cardiac dysfunction" }
+  ];
+  var BIOMARKERS = [
+    { value: "DPYD", label: "DPYD / DPD deficiency" },
+    { value: "HBV", label: "Hepatitis B (HBsAg)" },
+    { value: "HER2", label: "HER2" },
+    { value: "ER", label: "ER" },
+    { value: "UGT1A1", label: "UGT1A1" }
+  ];
+  var MEDS = ["warfarin", "acenocoumarol", "phenytoin", "clarithromycin", "fluconazole", "omeprazole"];
+
+  var KIND_LABEL = {
+    openfda_label: "OpenFDA drug label",
+    openfda_faers: "OpenFDA FAERS report counts",
+    hemonc_concept: "HemOnc concept",
+    imppat_phytochemical: "IMPPAT phytochemical",
+    cyp450_model: "CYP450 inhibition model",
+    spec_assertion: "Build specification assertion"
+  };
+  var SOURCE_LABEL = {
+    openfda: "OpenFDA drug labels and FAERS",
+    hemonc_regimens: "HemOnc regimen groupings and study counts",
+    hemonc_drug_and_condition_identity: "HemOnc drug and condition identity",
+    imppat: "IMPPAT 2.0 herbs and phytochemicals",
+    cyp450_bioassay: "PubChem CYP450 bioassay"
+  };
+  var VECTOR_LABEL = { V1_CLINICAL: "Clinical prosecutor", V2_SHORTAGE: "Shortage mutator", V3_HERB: "Herb guardian" };
+  var RISK_WORD = { CRITICAL: "Critical", HIGH: "High", MODERATE: "Moderate", CLEAR: "Clear" };
+  var TOXICITY_COLOR = "#be123c";
+  var NEUTRALISATION_COLOR = "#7e22ce";
+  var SEVERITY_ORDER = { CRITICAL: 0, HIGH: 1, MODERATE: 2 };
+
+  var state = { presetId: PRESETS[0].id, result: null, request: null, tab: "brief", severityFilter: "ALL", retestKey: null };
+
+  function el(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "class") node.className = attrs[k];
+      else if (k === "text") node.textContent = attrs[k];
+      else if (k === "html") node.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === "on") node.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== null && attrs[k] !== undefined) node.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (kid) { if (kid) node.appendChild(kid); });
+    return node;
+  }
+  function badge(text, variant) { return el("span", { class: "badge" + (variant ? " " + variant : ""), text: text }); }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function titleCase(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function conditionName(id) {
+    var hit = DATA.catalog_regimens.conditions.filter(function (c) { return c.condition_id === id; })[0];
+    return hit ? hit.name : id;
+  }
+  function regimenEntry(id) {
+    return DATA.catalog_regimens.regimens.filter(function (r) { return r.regimen_id === id; })[0] || null;
+  }
+
+  // ------------------------------------------------------------ left rail
+  function renderIntake() {
+    var preset = PRESETS.filter(function (p) { return p.id === state.presetId; })[0];
+    var req = state.request;
+    var patient = req.patient;
+
+    document.getElementById("presetSummary").textContent = preset.summary;
+    var triggers = document.getElementById("presetTriggers");
+    clear(triggers);
+    ["V1_CLINICAL", "V2_SHORTAGE", "V3_HERB"].forEach(function (vector) {
+      var on = preset.triggers.indexOf(vector) !== -1;
+      var word = vector === "V1_CLINICAL" ? "Clinical" : vector === "V2_SHORTAGE" ? "Shortage" : "Herb";
+      triggers.appendChild(badge(word + (on ? " fires" : " quiet"), on ? "high" : null));
+    });
+    var quiet = document.getElementById("presetQuiet");
+    quiet.textContent = preset.quiet || "";
+    quiet.hidden = !preset.quiet;
+
+    document.getElementById("fAge").textContent = patient.age;
+    document.getElementById("fSex").textContent = patient.sex;
+    document.getElementById("fCondition").textContent = conditionName(patient.cancer_condition_id);
+    var reg = regimenEntry(req.proposed_regimen_id);
+    document.getElementById("fRegimen").textContent = reg
+      ? reg.name + " (" + reg.treatment_line + ", " + reg.intent + ")"
+      : req.proposed_regimen_id;
+    document.getElementById("fRegimenDrugs").textContent = reg ? reg.drugs.join(" · ") : "";
+    document.getElementById("fLine").textContent = patient.treatment_line;
+
+    [["fCrcl", patient.labs.crcl_ml_min], ["fBili", patient.labs.bilirubin_mg_dl], ["fAnc", patient.labs.anc_k_ul]]
+      .forEach(function (pair) {
+        var node = document.getElementById(pair[0]);
+        node.textContent = pair[1] === null || pair[1] === undefined ? "not on file" : pair[1];
+        node.className = "fakefield" + (pair[1] === null || pair[1] === undefined ? " muted" : "");
+      });
+
+    function chipRow(id, options, selected, variant) {
+      var box = document.getElementById(id);
+      clear(box);
+      options.forEach(function (option) {
+        var value = option.value || option;
+        var label = option.label || option;
+        box.appendChild(badge(label, selected.indexOf(value) !== -1 ? variant : null));
+      });
+    }
+    chipRow("fComorbid", COMORBIDITIES, patient.comorbidities, "high");
+    chipRow("fBiomarkers", BIOMARKERS, patient.biomarkers_tested, "clear");
+    chipRow("fMeds", MEDS, patient.concurrent_meds, "high");
+
+    var stock = document.getElementById("fStockouts");
+    clear(stock);
+    (reg ? reg.drugs : []).forEach(function (drug) {
+      stock.appendChild(badge(titleCase(drug), req.stockout_drugs.indexOf(drug) !== -1 ? "critical" : null));
+    });
+    req.stockout_drugs.forEach(function (drug) {
+      if (!reg || reg.drugs.indexOf(drug) === -1) stock.appendChild(badge(titleCase(drug), "critical"));
+    });
+
+    var herbs = document.getElementById("fHerbs");
+    clear(herbs);
+    req.patient_herbs.forEach(function (herb) {
+      var entry = DATA.catalog_herbs.filter(function (h) { return h.botanical_name === herb; })[0];
+      var text = herb + (entry && entry.common_names.length ? " (" + entry.common_names.join(", ") + ")" : "");
+      herbs.appendChild(badge(text, null));
+    });
+  }
+
+  // -------------------------------------------------------- risk banner
+  function renderBanner() {
+    var result = state.result;
+    var host = document.getElementById("riskBanner");
+    clear(host);
+
+    var box = el("div", { class: "risk " + result.overall_risk });
+    var head = el("div", { style: "display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px" });
+    var left = el("div", {}, [
+      el("h3", { text: RISK_WORD[result.overall_risk] + " risk" }),
+      el("p", { class: "sub", style: "font-size:14px;color:#475569",
+        text: (result.proposed_regimen_name || result.request_echo.proposed_regimen_id)
+          + (result.proposed_regimen_drugs.length ? " · " + result.proposed_regimen_drugs.join(", ") : "") })
+    ]);
+    head.appendChild(left);
+    head.appendChild(el("span", { class: "sub", text: result.elapsed_ms + " ms" }));
+    box.appendChild(head);
+
+    var counts = el("div", { class: "counts" });
+    [["Clinical flags", result.prosecutor_flags.length],
+     ["Stockout substitutes", result.shortage_substitutes.length],
+     ["Herb sabotage alerts", result.herb_sabotage_alerts.length]].forEach(function (pair) {
+      counts.appendChild(el("div", {}, [el("strong", { text: String(pair[1]) }), el("span", { text: pair[0] })]));
+    });
+    box.appendChild(counts);
+
+    if (result.unresolved_checks.length) {
+      var list = el("ul", { style: "margin:4px 0 0;padding-left:18px" });
+      result.unresolved_checks.forEach(function (check) {
+        list.appendChild(el("li", { class: "sub", style: "font-size:12px;color:#475569", text: check }));
+      });
+      box.appendChild(el("div", { style: "margin-top:16px;border:1px solid #cbd5e1;background:rgba(255,255,255,.8);border-radius:6px;padding:8px 12px" }, [
+        el("p", { style: "margin:0;font-size:12px;font-weight:600;color:#334155",
+          text: result.unresolved_checks.length + " check" + (result.unresolved_checks.length === 1 ? "" : "s") + " could not run" }),
+        list
+      ]));
+    }
+
+    var verification = el("div", { class: "chips", style: "margin-top:12px" });
+    verification.appendChild(badge("Written brief: " + result.llm_verification.status.replace("_", " ").toLowerCase(),
+      result.llm_verification.status === "CLEAR" ? "clear" : null));
+    if (result.llm_verification.citation_check_passed === true) {
+      verification.appendChild(badge("Every citation checked against the input", "clear"));
+    }
+    if (result.llm_verification.invented_source_ids.length) {
+      verification.appendChild(badge(result.llm_verification.invented_source_ids.length + " invented citations, narrative discarded", "critical"));
+    }
+    box.appendChild(verification);
+    if (result.llm_verification.detail) {
+      box.appendChild(el("p", { class: "sub", style: "margin-top:8px", text: result.llm_verification.detail }));
+    }
+    if (result.llm_verification.narrative) {
+      box.appendChild(el("p", { style: "margin-top:8px;white-space:pre-wrap;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.8);border-radius:6px;padding:12px;font-size:14px;color:#1e293b",
+        text: result.llm_verification.narrative }));
+    }
+    host.appendChild(box);
+  }
+
+  // -------------------------------------------------- tab 1, the brief
+  function renderBrief() {
+    var host = document.getElementById("panel-brief");
+    clear(host);
+    var flags = state.result.prosecutor_flags;
+
+    if (!flags.length) {
+      host.appendChild(el("p", { class: "empty",
+        text: "No clinical flag fired. That means none of the label rules bound to a real FDA label in this build matched this patient, not that the regimen is safe." }));
+      return;
+    }
+
+    var counts = { CRITICAL: 0, HIGH: 0, MODERATE: 0 };
+    flags.forEach(function (flag) { counts[flag.severity] += 1; });
+
+    var filters = el("div", { class: "chips", style: "margin-bottom:12px" });
+    ["ALL", "CRITICAL", "HIGH", "MODERATE"].forEach(function (option) {
+      var on = state.severityFilter === option;
+      filters.appendChild(el("button", {
+        class: "btn sm" + (on ? "" : " outline"),
+        text: option === "ALL" ? "All " + flags.length : titleCase(option.toLowerCase()) + " " + counts[option],
+        onclick: function () { state.severityFilter = option; renderBrief(); }
+      }));
+    });
+    host.appendChild(filters);
+
+    flags.filter(function (flag) { return state.severityFilter === "ALL" || flag.severity === state.severityFilter; })
+      .sort(function (a, b) { return SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity]; })
+      .forEach(function (flag) {
+        var cites = el("div", { class: "chips", style: "margin-top:12px" });
+        flag.evidence_refs.forEach(function (ref) {
+          cites.appendChild(el("button", {
+            class: "badge cite", text: ref,
+            onclick: function () { openDrawer(flag.title, ref, flag.evidence_refs, flag.evidence); }
+          }));
+        });
+        host.appendChild(el("div", { class: "flag " + flag.severity, style: "margin-bottom:12px" }, [
+          el("div", { class: "chips" }, [
+            badge(flag.severity, flag.severity.toLowerCase()),
+            badge(VECTOR_LABEL[flag.vector], null)
+          ]),
+          el("h4", { text: flag.title }),
+          el("p", { text: flag.mechanism }),
+          el("p", { class: "action", html: "<strong>Recommended action. </strong>" + escapeHtml(flag.recommended_action) }),
+          cites
+        ]));
+      });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // --------------------------------------------- tab 2, the substitutes
+  function renderSubstitutes() {
+    var host = document.getElementById("panel-subs");
+    clear(host);
+    var result = state.result;
+    var stockouts = result.request_echo.stockout_drugs;
+    var substitutes = result.shortage_substitutes;
+
+    if (!stockouts.length) {
+      host.appendChild(el("p", { class: "empty", text: "No stockout was flagged, so the mutator had nothing to work around." }));
+      return;
+    }
+
+    host.appendChild(el("div", {
+      class: "chips",
+      style: "align-items:center;border:1px solid #fecdd3;background:#fff1f2;border-radius:6px;padding:8px 12px;margin-bottom:16px"
+    }, [
+      el("span", { style: "font-size:14px;color:#881337",
+        text: "Out of stock: " + stockouts.map(titleCase).join(", ") + "  →  blocks "
+          + (result.proposed_regimen_name || result.request_echo.proposed_regimen_id) })
+    ]));
+
+    if (!substitutes.length) {
+      host.appendChild(el("p", { class: "empty",
+        text: "No alternative in the catalogue clears the stockout for this condition and treatment line." }));
+      return;
+    }
+
+    var maxPenalty = Math.max.apply(null, [0.0001].concat(substitutes.map(function (s) { return s.penalty_score; })));
+    var body = el("tbody");
+    substitutes.forEach(function (sub, index) {
+      var retestKey = state.presetId + "::" + sub.regimen_id;
+      var canRetest = Object.prototype.hasOwnProperty.call(DATA.retests, retestKey);
+      var studies = el("td", {}, [el("p", { style: "margin:0;font-variant-numeric:tabular-nums", text: String(sub.evidence_studies) })]);
+      if (sub.evidence_studies_provenance.indexOf("SYNTHETIC") !== -1) {
+        studies.appendChild(el("div", { style: "margin-top:4px" }, [badge("fixture count", "fixture")]));
+      }
+      body.appendChild(el("tr", {}, [
+        el("td", {}, [
+          el("p", { style: "margin:0;font-weight:500", text: sub.regimen_name }),
+          el("p", { class: "sub", text: sub.treatment_line + " · " + sub.intent + (index === 0 ? " · lowest penalty" : "") })
+        ]),
+        el("td", { style: "color:#334155", text: sub.drugs.map(titleCase).join(", ") }),
+        studies,
+        el("td", {}, [
+          el("p", { style: "margin:0;font-weight:500;font-variant-numeric:tabular-nums", text: sub.penalty_score.toFixed(3) }),
+          el("div", { class: "bar" }, [el("div", { style: "width:" + Math.max(3, (sub.penalty_score / maxPenalty) * 100) + "%" })]),
+          el("p", { class: "tiny",
+            text: "intent " + sub.penalty_breakdown.intent_gap.toFixed(2)
+              + " · evidence " + sub.penalty_breakdown.evidence_gap.toFixed(2)
+              + " · toxicity " + sub.penalty_breakdown.toxicity_delta.toFixed(2) })
+        ]),
+        el("td", {}, [
+          el("button", {
+            class: "btn sm outline", text: "Re-test substitute", disabled: canRetest ? null : "disabled",
+            title: canRetest ? null : "No recorded answer for this substitute",
+            onclick: function () {
+              state.result = DATA.retests[retestKey];
+              state.retestKey = retestKey;
+              state.severityFilter = "ALL";
+              renderAll();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          })
+        ])
+      ]));
+    });
+
+    host.appendChild(el("div", { class: "card", style: "overflow-x:auto" }, [
+      el("table", {}, [
+        el("thead", {}, [el("tr", {}, [
+          el("th", { text: "Regimen" }), el("th", { text: "Agents" }),
+          el("th", { text: "Evidence studies" }), el("th", { text: "Penalty score" }), el("th", {})
+        ])]),
+        body
+      ])
+    ]));
+
+    host.appendChild(el("p", { class: "sub", style: "margin-top:16px",
+      text: "Penalty is " + substitutes[0].penalty_breakdown.formula
+        + ". Re-testing swaps the proposed regimen and runs the clinical and herb vectors again, so a substitute that introduces a new clash shows up at once." }));
+  }
+
+  // ------------------------------------------------- tab 3, the pathway
+  function renderGraph() {
+    var host = document.getElementById("panel-graph");
+    clear(host);
+    var subgraph = state.result.sabotage_subgraph;
+    var alerts = state.result.herb_sabotage_alerts;
+
+    if (!subgraph.nodes.length) {
+      host.appendChild(el("p", { class: "empty",
+        text: "No herb reached a drug in this regimen. Either no herb was entered, or none of this regimen's drugs has a CYP450 clearance pathway on its FDA label, which is the only route the guardian can follow." }));
+      return;
+    }
+
+    var legend = el("div", { class: "chips", style: "align-items:center;margin-bottom:12px;font-size:12px;color:#475569" });
+    [["Toxicity amplification", TOXICITY_COLOR], ["Efficacy neutralisation", NEUTRALISATION_COLOR]].forEach(function (pair) {
+      legend.appendChild(el("span", { class: "chips", style: "align-items:center;gap:6px" }, [
+        el("span", { style: "display:inline-block;height:2px;width:24px;background:" + pair[1] }),
+        el("span", { text: pair[0] })
+      ]));
+    });
+    legend.appendChild(el("span", { style: "color:#94a3b8", text: "Herb → phytochemical → CYP450 enzyme → chemotherapy drug" }));
+    host.appendChild(legend);
+    host.appendChild(el("div", { class: "graphbox" }, [buildSvg(subgraph)]));
+
+    alerts.forEach(function (alert) {
+      host.appendChild(el("div", { class: "flag " + alert.severity, style: "margin-top:12px" }, [
+        el("div", { class: "chips" }, [
+          badge(alert.severity, alert.severity.toLowerCase()),
+          badge(alert.failure_mode === "EFFICACY_NEUTRALIZATION" ? "Efficacy neutralisation" : "Toxicity amplification",
+            alert.failure_mode === "EFFICACY_NEUTRALIZATION" ? null : "critical"),
+          el("span", { class: "sub", style: "font-variant-numeric:tabular-nums",
+            text: "inhibition p=" + alert.inhibition_prob.toFixed(3)
+              + " · enzyme weight " + alert.enzyme_weight.toFixed(2)
+              + " · path risk " + alert.path_risk_score.toFixed(3) })
+        ]),
+        el("h4", { html: "<em>" + escapeHtml(alert.herb) + "</em>"
+          + (alert.herb_common_names.length ? " <span style='font-weight:400;color:#64748b'>(" + escapeHtml(alert.herb_common_names.join(", ")) + ")</span>" : "") }),
+        el("p", { text: alert.mechanism }),
+        el("p", { class: "action", html: "<strong>Pause guidance. </strong>" + escapeHtml(alert.pause_guidance) }),
+        el("p", { class: "tiny", style: "font-family:ui-monospace,Menlo,monospace", text: alert.model_version })
+      ]));
+    });
+  }
+
+  var KIND_STYLE = {
+    IndianHerb: { stroke: "#34d399", chip: "#065f46", chipBg: "#ecfdf5", caption: "Herb" },
+    Phytochemical: { stroke: "#2dd4bf", chip: "#115e59", chipBg: "#f0fdfa", caption: "Phytochemical" },
+    MetabolicEnzyme: { stroke: "#38bdf8", chip: "#075985", chipBg: "#f0f9ff", caption: "CYP450 enzyme" },
+    ChemoDrug: { stroke: "#94a3b8", chip: "#1e293b", chipBg: "#f1f5f9", caption: "Chemotherapy drug" }
+  };
+  var NS = "http://www.w3.org/2000/svg";
+
+  function svgEl(tag, attrs, kids) {
+    var node = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") node.textContent = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (kid) { node.appendChild(kid); });
+    return node;
+  }
+
+  function buildSvg(subgraph) {
+    var COL_X = [20, 260, 500, 740];
+    var W = 190, H = 72, ROW = 108;
+    var perColumn = {};
+    var place = {};
+    subgraph.nodes.forEach(function (node) {
+      var column = Math.min(node.column, 3);
+      var row = perColumn[column] || 0;
+      perColumn[column] = row + 1;
+      place[node.id] = { x: COL_X[column], y: 20 + row * ROW, node: node };
+    });
+    var rows = Math.max.apply(null, Object.keys(perColumn).map(function (k) { return perColumn[k]; }));
+    var height = 40 + rows * ROW;
+    var svg = svgEl("svg", { viewBox: "0 0 960 " + height, width: "960", height: String(height),
+      style: "display:block;min-width:960px", role: "img",
+      "aria-label": "Herb to phytochemical to enzyme to drug pathway" });
+
+    var defs = svgEl("defs");
+    [["arrow-tox", TOXICITY_COLOR], ["arrow-neu", NEUTRALISATION_COLOR], ["arrow-plain", "#94a3b8"]].forEach(function (pair) {
+      defs.appendChild(svgEl("marker", {
+        id: pair[0], viewBox: "0 0 10 10", refX: "9", refY: "5",
+        markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse"
+      }, [svgEl("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: pair[1] })]));
+    });
+    svg.appendChild(defs);
+
+    subgraph.edges.forEach(function (edge) {
+      var from = place[edge.source], to = place[edge.target];
+      if (!from || !to) return;
+      var colour = edge.failure_mode === "EFFICACY_NEUTRALIZATION" ? NEUTRALISATION_COLOR
+        : edge.failure_mode === "TOXICITY_AMPLIFICATION" ? TOXICITY_COLOR : "#94a3b8";
+      var marker = edge.failure_mode === "EFFICACY_NEUTRALIZATION" ? "arrow-neu"
+        : edge.failure_mode === "TOXICITY_AMPLIFICATION" ? "arrow-tox" : "arrow-plain";
+      var x1 = from.x + W, y1 = from.y + H / 2, x2 = to.x, y2 = to.y + H / 2;
+      var mid = (x1 + x2) / 2;
+      svg.appendChild(svgEl("path", {
+        class: "gedge", stroke: colour,
+        d: "M " + x1 + " " + y1 + " C " + mid + " " + y1 + ", " + mid + " " + y2 + ", " + x2 + " " + y2,
+        "marker-end": "url(#" + marker + ")"
+      }));
+      var label = (edge.label || edge.rel)
+        + (edge.probability !== null && edge.probability !== undefined ? " p=" + edge.probability.toFixed(3) : "");
+      var textY = (y1 + y2) / 2 - 6;
+      svg.appendChild(svgEl("rect", {
+        x: String(mid - Math.min(96, label.length * 3.4)), y: String(textY - 11),
+        width: String(Math.min(192, label.length * 6.8)), height: "16", rx: "3", fill: "#ffffff", "fill-opacity": "0.92"
+      }));
+      svg.appendChild(svgEl("text", { class: "gedge-label", x: String(mid), y: String(textY), "text-anchor": "middle", text: label }));
+    });
+
+    Object.keys(place).forEach(function (id) {
+      var slot = place[id];
+      var style = KIND_STYLE[slot.node.kind] || { stroke: "#cbd5e1", chip: "#334155", chipBg: "#f1f5f9", caption: slot.node.kind };
+      var group = svgEl("g", { class: "gnode" });
+      group.appendChild(svgEl("rect", { x: String(slot.x), y: String(slot.y), width: String(W), height: String(H), rx: "8", stroke: style.stroke }));
+      group.appendChild(svgEl("rect", { x: String(slot.x + 10), y: String(slot.y + 10), rx: "3",
+        width: String(style.caption.length * 5.6 + 10), height: "15", fill: style.chipBg }));
+      group.appendChild(svgEl("text", { class: "kindchip", x: String(slot.x + 15), y: String(slot.y + 21), fill: style.chip, text: style.caption }));
+      group.appendChild(svgEl("text", { class: "label", x: String(slot.x + 12), y: String(slot.y + 44), text: slot.node.label }));
+      if (slot.node.provenance === "SYNTHETIC_FIXTURE") {
+        group.appendChild(svgEl("text", { class: "fix", x: String(slot.x + 12), y: String(slot.y + 60), text: "synthetic fixture" }));
+      }
+      svg.appendChild(group);
+    });
+    return svg;
+  }
+
+  // ------------------------------------------------------- provenance
+  function renderProvenance() {
+    var host = document.getElementById("provenance");
+    clear(host);
+    var notice = state.result.data_provenance;
+    var list = el("ul", { style: "list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px" });
+    Object.keys(notice.sources).forEach(function (key) {
+      var provenance = notice.sources[key];
+      var row = el("li", { class: "chips", style: "align-items:center" }, [
+        badge(provenance === "real_download" ? "Real download" : "Synthetic fixture", provenance === "real_download" ? "real" : "fixture"),
+        el("span", { style: "font-size:14px;color:#334155", text: SOURCE_LABEL[key] || key })
+      ]);
+      if (notice.blocked_sources[key]) {
+        row.appendChild(el("span", { class: "sub", style: "width:100%", text: notice.blocked_sources[key] }));
+      }
+      list.appendChild(row);
+    });
+    var box = el("div", { class: "card card-pad" }, [
+      el("h3", { class: "sec", text: "Where this data came from" }),
+      list
+    ]);
+    if (notice.warning) {
+      box.appendChild(el("p", { class: "notice", style: "margin-top:12px;font-size:12px", text: notice.warning }));
+    }
+    host.appendChild(box);
+  }
+
+  // ----------------------------------------------------- evidence drawer
+  function openDrawer(title, focusRef, refs, evidence) {
+    var root = document.getElementById("drawerRoot");
+    clear(root);
+    var sorted = evidence.slice().sort(function (a, b) {
+      return a.ref === focusRef ? -1 : b.ref === focusRef ? 1 : 0;
+    });
+    var uncited = refs.filter(function (ref) {
+      return !evidence.some(function (e) { return e.ref === ref; });
+    });
+
+    function close() { clear(root); document.removeEventListener("keydown", onKey); }
+    function onKey(event) { if (event.key === "Escape") close(); }
+    document.addEventListener("keydown", onKey);
+
+    var panel = el("div", { class: "drawer", role: "dialog", "aria-modal": "true", "aria-label": title }, [
+      el("button", { class: "close", "aria-label": "Close", text: "×", onclick: close }),
+      el("h3", { text: title }),
+      el("p", { class: "sub", text: "The source behind this finding, quoted as it was captured." })
+    ]);
+
+    var body = el("div", { style: "display:flex;flex-direction:column;gap:12px;margin-top:16px" });
+    sorted.forEach(function (row) {
+      var provBadge = row.provenance === "real_download" ? badge("Real download", "real")
+        : row.provenance === "SYNTHETIC_FIXTURE" ? badge("Synthetic fixture, not real data", "fixture")
+        : badge("From the specification", null);
+      var card = el("div", { class: "src" + (row.ref === focusRef ? " focus" : "") }, [
+        el("div", { class: "chips" }, [badge(KIND_LABEL[row.kind] || row.kind, null), provBadge]),
+        el("p", { class: "ref", text: row.ref })
+      ]);
+      card.appendChild(row.text
+        ? el("blockquote", { text: row.text })
+        : el("p", { class: "sub", style: "font-size:14px;margin-top:8px", text: "This source carries no quotable text; the identifier is the whole of it." }));
+      body.appendChild(card);
+    });
+    if (uncited.length) {
+      var missing = el("div", { style: "border:1px solid #fcd34d;background:#fffbeb;border-radius:6px;padding:12px" }, [
+        el("p", { style: "margin:0;font-size:12px;font-weight:600;color:#78350f",
+          text: uncited.length + " citation" + (uncited.length === 1 ? " has" : "s have") + " no source text in this response" })
+      ]);
+      uncited.forEach(function (ref) {
+        missing.appendChild(el("p", { class: "ref", style: "color:#78350f", text: ref }));
+      });
+      body.appendChild(missing);
+    }
+    panel.appendChild(body);
+
+    root.appendChild(el("div", { class: "drawer-backdrop", onclick: close }));
+    root.appendChild(panel);
+  }
+
+  // ------------------------------------------------------------- wiring
+  function renderAll() {
+    renderIntake();
+    renderBanner();
+    document.getElementById("cBrief").textContent = state.result.prosecutor_flags.length;
+    document.getElementById("cSubs").textContent = state.result.shortage_substitutes.length;
+    document.getElementById("cGraph").textContent = state.result.herb_sabotage_alerts.length;
+    renderBrief();
+    renderSubstitutes();
+    renderGraph();
+    renderProvenance();
+  }
+
+  function selectTab(name) {
+    state.tab = name;
+    [["brief", "panel-brief"], ["subs", "panel-subs"], ["graph", "panel-graph"]].forEach(function (pair) {
+      var on = pair[0] === name;
+      document.getElementById("tab-" + pair[0]).setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(pair[1]).hidden = !on;
+    });
+  }
+
+  function loadPreset(id) {
+    state.presetId = id;
+    state.request = DATA.requests[id];
+    state.result = DATA.analyses[id];
+    state.severityFilter = "ALL";
+    state.retestKey = null;
+    renderAll();
+    selectTab(state.tab);
+  }
+
+  var select = document.getElementById("preset");
+  PRESETS.forEach(function (preset) {
+    select.appendChild(el("option", { value: preset.id, text: preset.label }));
+  });
+  select.addEventListener("change", function () { loadPreset(select.value); });
+
+  ["brief", "subs", "graph"].forEach(function (name) {
+    document.getElementById("tab-" + name).addEventListener("click", function () { selectTab(name); });
+  });
+
+  document.getElementById("capturedAt").textContent = DATA.captured_at_utc.replace("T", " at ").replace("+00:00", " UTC");
+  loadPreset(PRESETS[0].id);
+  selectTab("brief");
+})();
+</script>
+</body>
+</html>

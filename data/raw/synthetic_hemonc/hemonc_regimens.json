@@ -1,0 +1,774 @@
+{
+  "_PROVENANCE": "SYNTHETIC_FIXTURE",
+  "_WARNING": "This file is a synthetic stand-in, NOT real data. The official source host was unreachable from the build environment. Do not use for clinical decisions.",
+  "_STANDS_IN_FOR": "HemOnc Ontology via Harvard Dataverse OMOP CSVs (5,455 regimens / 6,950 studies)",
+  "_NOTE": "Regimen names and component drugs follow standard oncology regimen naming. concept_id values are synthetic placeholders (SYNHEMONC*), not HemOnc concept IDs. `studies` counts are SYNTHETIC and feed the EvidenceGap term of the penalty score - they are not real trial counts.",
+  "conditions": [
+    {
+      "id": "cond:oral_scc",
+      "name": "Oral cavity squamous cell carcinoma",
+      "site": "oral"
+    },
+    {
+      "id": "cond:gallbladder_ca",
+      "name": "Gallbladder carcinoma",
+      "site": "gallbladder"
+    },
+    {
+      "id": "cond:breast_ca",
+      "name": "Breast carcinoma",
+      "site": "breast"
+    },
+    {
+      "id": "cond:ovarian_ca",
+      "name": "Ovarian carcinoma",
+      "site": "ovarian"
+    },
+    {
+      "id": "cond:colorectal_ca",
+      "name": "Colorectal carcinoma",
+      "site": "gi"
+    },
+    {
+      "id": "cond:gastric_ca",
+      "name": "Gastric adenocarcinoma",
+      "site": "gi"
+    },
+    {
+      "id": "cond:esophageal_ca",
+      "name": "Esophageal carcinoma",
+      "site": "gi"
+    },
+    {
+      "id": "cond:cervical_ca",
+      "name": "Cervical carcinoma",
+      "site": "cervical"
+    },
+    {
+      "id": "cond:aml",
+      "name": "Acute myeloid leukemia",
+      "site": "leukemia"
+    },
+    {
+      "id": "cond:all",
+      "name": "Acute lymphoblastic leukemia",
+      "site": "leukemia"
+    },
+    {
+      "id": "cond:cml",
+      "name": "Chronic myeloid leukemia",
+      "site": "leukemia"
+    },
+    {
+      "id": "cond:nhl_dlbcl",
+      "name": "Diffuse large B-cell lymphoma",
+      "site": "lymphoma"
+    },
+    {
+      "id": "cond:nsclc",
+      "name": "Non-small cell lung carcinoma",
+      "site": "lung"
+    }
+  ],
+  "regimens": [
+    {
+      "concept_id": "SYNHEMONC0001",
+      "regimen_id": "reg:tpf",
+      "name": "TPF",
+      "condition_id": "cond:oral_scc",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "docetaxel",
+        "cisplatin",
+        "fluorouracil"
+      ],
+      "studies": 14,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0002",
+      "regimen_id": "reg:pf",
+      "name": "PF (cisplatin/5-FU)",
+      "condition_id": "cond:oral_scc",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "cisplatin",
+        "fluorouracil"
+      ],
+      "studies": 11,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0003",
+      "regimen_id": "reg:carbo_5fu",
+      "name": "Carboplatin/5-FU",
+      "condition_id": "cond:oral_scc",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "carboplatin",
+        "fluorouracil"
+      ],
+      "studies": 6,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0004",
+      "regimen_id": "reg:paclitaxel_carbo_oral",
+      "name": "Paclitaxel/Carboplatin",
+      "condition_id": "cond:oral_scc",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "paclitaxel",
+        "carboplatin"
+      ],
+      "studies": 7,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0005",
+      "regimen_id": "reg:weekly_cisplatin_crt",
+      "name": "Weekly cisplatin chemoradiation",
+      "condition_id": "cond:oral_scc",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "cisplatin"
+      ],
+      "studies": 9,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0006",
+      "regimen_id": "reg:gemcitabine_cisplatin",
+      "name": "Gemcitabine/Cisplatin",
+      "condition_id": "cond:gallbladder_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "gemcitabine",
+        "cisplatin"
+      ],
+      "studies": 12,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0007",
+      "regimen_id": "reg:gemcitabine_oxaliplatin",
+      "name": "Gemcitabine/Oxaliplatin",
+      "condition_id": "cond:gallbladder_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "gemcitabine",
+        "oxaliplatin"
+      ],
+      "studies": 9,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0008",
+      "regimen_id": "reg:gemcitabine_carboplatin",
+      "name": "Gemcitabine/Carboplatin",
+      "condition_id": "cond:gallbladder_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "gemcitabine",
+        "carboplatin"
+      ],
+      "studies": 5,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0009",
+      "regimen_id": "reg:capecitabine_mono_gb",
+      "name": "Capecitabine monotherapy",
+      "condition_id": "cond:gallbladder_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "capecitabine"
+      ],
+      "studies": 4,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0010",
+      "regimen_id": "reg:folfox_gb",
+      "name": "mFOLFOX6",
+      "condition_id": "cond:gallbladder_ca",
+      "treatment_line": "2L",
+      "intent": "palliative",
+      "component_drugs": [
+        "fluorouracil",
+        "oxaliplatin"
+      ],
+      "studies": 6,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0011",
+      "regimen_id": "reg:ac_t",
+      "name": "AC-T",
+      "condition_id": "cond:breast_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "doxorubicin",
+        "cyclophosphamide",
+        "paclitaxel"
+      ],
+      "studies": 18,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0012",
+      "regimen_id": "reg:tc_breast",
+      "name": "TC (docetaxel/cyclophosphamide)",
+      "condition_id": "cond:breast_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "docetaxel",
+        "cyclophosphamide"
+      ],
+      "studies": 10,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0013",
+      "regimen_id": "reg:ec_t",
+      "name": "EC-T",
+      "condition_id": "cond:breast_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "epirubicin",
+        "cyclophosphamide",
+        "paclitaxel"
+      ],
+      "studies": 8,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0014",
+      "regimen_id": "reg:tamoxifen_adj",
+      "name": "Tamoxifen adjuvant",
+      "condition_id": "cond:breast_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "tamoxifen"
+      ],
+      "studies": 21,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0015",
+      "regimen_id": "reg:letrozole_adj",
+      "name": "Letrozole adjuvant",
+      "condition_id": "cond:breast_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "letrozole"
+      ],
+      "studies": 16,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0016",
+      "regimen_id": "reg:trastuzumab_paclitaxel",
+      "name": "Trastuzumab/Paclitaxel",
+      "condition_id": "cond:breast_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "trastuzumab",
+        "paclitaxel"
+      ],
+      "studies": 12,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0017",
+      "regimen_id": "reg:capecitabine_mono_breast",
+      "name": "Capecitabine monotherapy",
+      "condition_id": "cond:breast_ca",
+      "treatment_line": "2L",
+      "intent": "palliative",
+      "component_drugs": [
+        "capecitabine"
+      ],
+      "studies": 7,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0018",
+      "regimen_id": "reg:carbo_paclitaxel_ov",
+      "name": "Carboplatin/Paclitaxel",
+      "condition_id": "cond:ovarian_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "carboplatin",
+        "paclitaxel"
+      ],
+      "studies": 19,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0019",
+      "regimen_id": "reg:cisplatin_paclitaxel_ov",
+      "name": "Cisplatin/Paclitaxel",
+      "condition_id": "cond:ovarian_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "cisplatin",
+        "paclitaxel"
+      ],
+      "studies": 13,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0020",
+      "regimen_id": "reg:carbo_docetaxel_ov",
+      "name": "Carboplatin/Docetaxel",
+      "condition_id": "cond:ovarian_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "carboplatin",
+        "docetaxel"
+      ],
+      "studies": 8,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0021",
+      "regimen_id": "reg:olaparib_maint",
+      "name": "Olaparib maintenance",
+      "condition_id": "cond:ovarian_ca",
+      "treatment_line": "2L",
+      "intent": "palliative",
+      "component_drugs": [
+        "olaparib"
+      ],
+      "studies": 6,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0022",
+      "regimen_id": "reg:folfox6",
+      "name": "mFOLFOX6",
+      "condition_id": "cond:colorectal_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "fluorouracil",
+        "oxaliplatin"
+      ],
+      "studies": 17,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0023",
+      "regimen_id": "reg:folfiri",
+      "name": "FOLFIRI",
+      "condition_id": "cond:colorectal_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "fluorouracil",
+        "irinotecan"
+      ],
+      "studies": 15,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0024",
+      "regimen_id": "reg:capox",
+      "name": "CAPOX",
+      "condition_id": "cond:colorectal_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "capecitabine",
+        "oxaliplatin"
+      ],
+      "studies": 12,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0025",
+      "regimen_id": "reg:capecitabine_mono_crc",
+      "name": "Capecitabine monotherapy",
+      "condition_id": "cond:colorectal_ca",
+      "treatment_line": "2L",
+      "intent": "palliative",
+      "component_drugs": [
+        "capecitabine"
+      ],
+      "studies": 6,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0026",
+      "regimen_id": "reg:folfox_bev",
+      "name": "mFOLFOX6/Bevacizumab",
+      "condition_id": "cond:colorectal_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "fluorouracil",
+        "oxaliplatin",
+        "bevacizumab"
+      ],
+      "studies": 11,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0027",
+      "regimen_id": "reg:dcf_gastric",
+      "name": "DCF",
+      "condition_id": "cond:gastric_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "docetaxel",
+        "cisplatin",
+        "fluorouracil"
+      ],
+      "studies": 9,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0028",
+      "regimen_id": "reg:capox_gastric",
+      "name": "CAPOX",
+      "condition_id": "cond:gastric_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "capecitabine",
+        "oxaliplatin"
+      ],
+      "studies": 10,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0029",
+      "regimen_id": "reg:folfox_gastric",
+      "name": "mFOLFOX6",
+      "condition_id": "cond:gastric_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "fluorouracil",
+        "oxaliplatin"
+      ],
+      "studies": 8,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0030",
+      "regimen_id": "reg:cf_esoph",
+      "name": "Cisplatin/5-FU",
+      "condition_id": "cond:esophageal_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "cisplatin",
+        "fluorouracil"
+      ],
+      "studies": 12,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0031",
+      "regimen_id": "reg:carbo_paclitaxel_esoph",
+      "name": "Carboplatin/Paclitaxel",
+      "condition_id": "cond:esophageal_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "carboplatin",
+        "paclitaxel"
+      ],
+      "studies": 9,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0032",
+      "regimen_id": "reg:cisplatin_crt_cervix",
+      "name": "Cisplatin chemoradiation",
+      "condition_id": "cond:cervical_ca",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "cisplatin"
+      ],
+      "studies": 14,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0033",
+      "regimen_id": "reg:carbo_paclitaxel_cervix",
+      "name": "Carboplatin/Paclitaxel",
+      "condition_id": "cond:cervical_ca",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "carboplatin",
+        "paclitaxel"
+      ],
+      "studies": 7,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0034",
+      "regimen_id": "reg:7_3_aml",
+      "name": "7+3 induction",
+      "condition_id": "cond:aml",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "cytarabine",
+        "daunorubicin"
+      ],
+      "studies": 16,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0035",
+      "regimen_id": "reg:hidac",
+      "name": "HiDAC consolidation",
+      "condition_id": "cond:aml",
+      "treatment_line": "2L",
+      "intent": "curative",
+      "component_drugs": [
+        "cytarabine"
+      ],
+      "studies": 9,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0036",
+      "regimen_id": "reg:azacitidine_aml",
+      "name": "Azacitidine",
+      "condition_id": "cond:aml",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "azacitidine"
+      ],
+      "studies": 7,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0037",
+      "regimen_id": "reg:hyper_cvad",
+      "name": "Hyper-CVAD part A",
+      "condition_id": "cond:all",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "cyclophosphamide",
+        "vincristine",
+        "doxorubicin",
+        "dexamethasone"
+      ],
+      "studies": 11,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0038",
+      "regimen_id": "reg:maintenance_6mp_mtx",
+      "name": "6-MP/Methotrexate maintenance",
+      "condition_id": "cond:all",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "mercaptopurine",
+        "methotrexate"
+      ],
+      "studies": 13,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0039",
+      "regimen_id": "reg:imatinib_cml",
+      "name": "Imatinib",
+      "condition_id": "cond:cml",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "imatinib"
+      ],
+      "studies": 20,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0040",
+      "regimen_id": "reg:dasatinib_cml",
+      "name": "Dasatinib",
+      "condition_id": "cond:cml",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "dasatinib"
+      ],
+      "studies": 12,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0041",
+      "regimen_id": "reg:nilotinib_cml",
+      "name": "Nilotinib",
+      "condition_id": "cond:cml",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "nilotinib"
+      ],
+      "studies": 11,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0042",
+      "regimen_id": "reg:rchop",
+      "name": "R-CHOP",
+      "condition_id": "cond:nhl_dlbcl",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "rituximab",
+        "cyclophosphamide",
+        "doxorubicin",
+        "vincristine",
+        "prednisone"
+      ],
+      "studies": 22,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0043",
+      "regimen_id": "reg:chop",
+      "name": "CHOP",
+      "condition_id": "cond:nhl_dlbcl",
+      "treatment_line": "1L",
+      "intent": "curative",
+      "component_drugs": [
+        "cyclophosphamide",
+        "doxorubicin",
+        "vincristine",
+        "prednisone"
+      ],
+      "studies": 15,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0044",
+      "regimen_id": "reg:rcvp",
+      "name": "R-CVP",
+      "condition_id": "cond:nhl_dlbcl",
+      "treatment_line": "2L",
+      "intent": "palliative",
+      "component_drugs": [
+        "rituximab",
+        "cyclophosphamide",
+        "vincristine",
+        "prednisone"
+      ],
+      "studies": 8,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0045",
+      "regimen_id": "reg:pem_carbo_nsclc",
+      "name": "Pemetrexed/Carboplatin",
+      "condition_id": "cond:nsclc",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "pemetrexed",
+        "carboplatin"
+      ],
+      "studies": 14,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0046",
+      "regimen_id": "reg:pem_cis_nsclc",
+      "name": "Pemetrexed/Cisplatin",
+      "condition_id": "cond:nsclc",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "pemetrexed",
+        "cisplatin"
+      ],
+      "studies": 12,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0047",
+      "regimen_id": "reg:gefitinib_nsclc",
+      "name": "Gefitinib",
+      "condition_id": "cond:nsclc",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "gefitinib"
+      ],
+      "studies": 10,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0048",
+      "regimen_id": "reg:osimertinib_nsclc",
+      "name": "Osimertinib",
+      "condition_id": "cond:nsclc",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "osimertinib"
+      ],
+      "studies": 9,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0049",
+      "regimen_id": "reg:paclitaxel_carbo_nsclc",
+      "name": "Paclitaxel/Carboplatin",
+      "condition_id": "cond:nsclc",
+      "treatment_line": "1L",
+      "intent": "palliative",
+      "component_drugs": [
+        "paclitaxel",
+        "carboplatin"
+      ],
+      "studies": 13,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    },
+    {
+      "concept_id": "SYNHEMONC0050",
+      "regimen_id": "reg:etoposide_cis_nsclc",
+      "name": "Etoposide/Cisplatin",
+      "condition_id": "cond:nsclc",
+      "treatment_line": "2L",
+      "intent": "palliative",
+      "component_drugs": [
+        "etoposide",
+        "cisplatin"
+      ],
+      "studies": 7,
+      "studies_provenance": "SYNTHETIC_FIXTURE - not a real HemOnc study count"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_PROVENANCE": "SYNTHETIC_FIXTURE",
+  "_WARNING": "This file is a synthetic stand-in, NOT real data. The official source host was unreachable from the build environment. Do not use for clinical decisions.",
+  "_STANDS_IN_FOR": "PubChem BioAssay AID 1851 / ChEMBL CYP450 inhibition exports",
+  "_LABEL_GENERATOR": "logistic(MolLogP, TPSA, aromatic rings, MW) per enzyme + label noise",
+  "n_molecules": 6000,
+  "positives_per_enzyme": {
+    "CYP3A4": 2897,
+    "CYP2D6": 2501,
+    "CYP2C9": 2569,
+    "CYP2C19": 2649,
+    "CYP1A2": 2067
+  },
+  "csv": "cyp450_bioassay_SYNTHETIC.csv"
+}

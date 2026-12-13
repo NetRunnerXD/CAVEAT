@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Clinical canvas: a light, high-contrast surface meant to be read under
+   tumour-board lighting, not a dark dashboard. The theme is fixed rather than
+   following the operating system, so severity colours mean the same thing on
+   every desk. */
+:root {
+  --background: #f8fafc; /* slate-50 */
+  --foreground: #0f172a; /* slate-900 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* React Flow draws its own attribution and controls; keep them on the canvas. */
+.react-flow__attribution {
+  font-size: 10px;
+}

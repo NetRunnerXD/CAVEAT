@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.local
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# Generated pipeline output: rebuild with the commands in README.md
+data/processed/
+
+# Downloaded datasets. Each is fetched by its own ingest step; the two that are
+# kept in the repository (OpenFDA labels, FAERS baseline) are US public domain.
+data/raw/*
+!data/raw/openfda/
+!data/raw/faers_baseline/
+!data/raw/synthetic_cyp450_bioassay/
+!data/raw/synthetic_hemonc/
+!data/raw/synthetic_imppat/
+!data/raw/synthetic_openfda/
+
+# OS
+.DS_Store
